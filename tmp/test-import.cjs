@@ -1,6 +1,6 @@
 // import { TABS } from '../index.js';
-// import { generateIRPF } from '../irpf_to_pdf/index.js';
-// import {mockBonificationProvent2024} from '../irpf_to_pdf/mocks/fullData.js'
+// import { generateIRPF } from '../irpf_report/index.js';
+// import {mockBonificationProvent2024} from '../irpf_report/mocks/fullData.js'
 
 const {TABS} = require('../dist/index.cjs');
 const {generateIRPF} = require('../dist/index.cjs');

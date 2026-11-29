@@ -20,10 +20,10 @@ consumidor precisa (menos código no bundle):
 | `mydashboard-utils` | Constantes (`CLASS`, `EVENTS`, ...) + re-exports (inclui mocks `fullData`) | evitar (arrasta mocks) |
 | `mydashboard-utils/functions` | Helpers puros + funções de data/posição/código CDB | ✅ recomendado |
 | `mydashboard-utils/wallet` | Núcleo financeiro de carteira | ✅ recomendado |
-| `mydashboard-utils/irpf_to_pdf` | Composição do relatório IRPF | evitar |
+| `mydashboard-utils/irpf_report` | Composição do relatório IRPF | evitar |
 
 > No front, importe de `functions` e `wallet` (subpaths leves). Evite o root `.`
-> (arrasta os mocks `fullData`) e o `irpf_to_pdf` (lógica de composição do IRPF).
+> (arrasta os mocks `fullData`) e o `irpf_report` (lógica de composição do IRPF).
 
 ## Uso rápido
 
@@ -33,7 +33,7 @@ consumidor precisa (menos código no bundle):
 import { CLASS } from 'mydashboard-utils'
 import { getFullShortDates, getCodesCDB } from 'mydashboard-utils/functions'
 import { composeTransactionsWallet } from 'mydashboard-utils/wallet'
-import { generateIRPF } from 'mydashboard-utils/irpf_to_pdf'
+import { generateIRPF } from 'mydashboard-utils/irpf_report'
 ```
 
 ### CommonJS
@@ -42,7 +42,7 @@ import { generateIRPF } from 'mydashboard-utils/irpf_to_pdf'
 const { CLASS } = require('mydashboard-utils')
 const { getFullShortDates } = require('mydashboard-utils/functions')
 const { composeTransactionsWallet } = require('mydashboard-utils/wallet')
-const { generateIRPF } = require('mydashboard-utils/irpf_to_pdf')
+const { generateIRPF } = require('mydashboard-utils/irpf_report')
 ```
 
 ## Subpath `functions` — helpers e funções de carteira
@@ -67,7 +67,7 @@ const { generateIRPF } = require('mydashboard-utils/irpf_to_pdf')
 - `calculateProfitSales(...)` — lucro acumulado de vendas.
 - `composeOperationSalesDefault(classe, operation?)` — operação de venda padrão.
 
-## Subpath `irpf_to_pdf` — relatório IRPF
+## Subpath `irpf_report` — relatório IRPF
 
 - `generateIRPF(yearChosen, nameChosen, documentNumberChosen, data)` — monta a definição do relatório.
 

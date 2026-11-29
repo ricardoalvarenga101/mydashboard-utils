@@ -8,9 +8,14 @@ import {
   MOVIMENTATIONS_OPERATIONS_KEYS,
   MOVIMENTATIONS_SUBSCRIBERS,
   CLASS_EXTERNAL_LIST,
+  CLASS_ACOES,
+  CLASS_FIXED_LIST,
+  SUBSCRIBERS_IDS,
   MOVIMENTATIONS_WITHOUT_SUBSCRIBERS,
   RENAME_TICKER_GOOGLE_SHEET,
-  MYDASH_PREFIX
+  MYDASH_PREFIX,
+  OPERATIONS,
+  OPERATIONS_SALES
 } from './constants.js'
 
 export {
@@ -23,12 +28,17 @@ export {
   MOVIMENTATIONS_OPERATIONS_KEYS,
   MOVIMENTATIONS_SUBSCRIBERS,
   CLASS_EXTERNAL_LIST,
+  CLASS_ACOES,
+  CLASS_FIXED_LIST,
+  SUBSCRIBERS_IDS,
   MOVIMENTATIONS_WITHOUT_SUBSCRIBERS,
   RENAME_TICKER_GOOGLE_SHEET,
-  MYDASH_PREFIX
+  MYDASH_PREFIX,
+  OPERATIONS,
+  OPERATIONS_SALES
 }
 
 // Re-exports from submodules for convenience and CJS consumers
-export { generateIRPF } from './irpf_to_pdf/index.js'
-export * from './irpf_to_pdf/mocks/fullData.js'
+export { generateIRPF } from './irpf_report/index.js'
+export * from './irpf_report/mocks/fullData.js'
 export * from './functions/index.js'

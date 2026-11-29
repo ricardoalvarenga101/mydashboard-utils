@@ -121,12 +121,35 @@ var MOVIMENTATIONS_OPERATIONS_KEYS = {
   RECIBO_DIREITO_SUBSCRICAO: "Recibo de Subscri\xE7\xE3o em Andamento",
   VENDA_DIREITO_SUBSCRICAO: "Venda Direitos de Subscri\xE7\xE3o"
 };
+var OPERATIONS = {
+  VENDA: "Venda",
+  VENDA_DIREITOS: "Venda Direitos de Subscri\xE7\xE3o",
+  BONIFICACAO: "Bonifica\xE7\xE3o em Ativos",
+  COMPRA: "Compra",
+  COMPRA_DIREITOS: "Compra Direitos de Subscri\xE7\xE3o",
+  RECIBO_DIREITOS: "Recibo de Subscri\xE7\xE3o em Andamento"
+};
+var OPERATIONS_SALES = {
+  DAY_TRADE: "DAY TRADE",
+  SWING_TRADE: "SWING TRADE DE A\xC7\xC3O",
+  FII_FIAGRO: "VENDA DE FII/FIAGRO",
+  BDR: "VENDA DE BDR",
+  EXTERNAL: "VENDA DE A\xC7\xC3O ESTRANGEIRA",
+  ETF: "VENDA DE ETF",
+  CRIPTO: "VENDA DE CRIPTOMOEDA",
+  RENDA_FIXA: "RENDA FIXA",
+  FI_INFRA: "VENDA DE FI INFRA",
+  SUBSCRIBERS: "DIREITOS DE SUBSCRI\xC7\xC3O"
+};
 var MOVIMENTATIONS_SUBSCRIBERS = [
   MOVIMENTATIONS_OPERATIONS_KEYS.COMPRA_DIREITO_SUBSCRICAO,
   MOVIMENTATIONS_OPERATIONS_KEYS.VENDA_DIREITO_SUBSCRICAO,
   MOVIMENTATIONS_OPERATIONS_KEYS.RECIBO_DIREITO_SUBSCRICAO
 ];
 var CLASS_EXTERNAL_LIST = [CLASS.ETF_EUA, CLASS.REIT, CLASS.STOCK];
+var CLASS_ACOES = [CLASS.ACAO, CLASS.ETF];
+var CLASS_FIXED_LIST = [CLASS.RENDA_FIXA, CLASS.RENDA_FIXA_OUTROS];
+var SUBSCRIBERS_IDS = [12, 13, 14, 15];
 var MOVIMENTATIONS_WITHOUT_SUBSCRIBERS = [
   MOVIMENTATIONS_OPERATIONS_KEYS.BONIFICACAO,
   MOVIMENTATIONS_OPERATIONS_KEYS.COMPRA,
@@ -136,212 +159,19 @@ var MYDASH_PREFIX = {
   CRYPTO: "CRYPTO"
 };
 
-// irpf_to_pdf/index.js
+// irpf_report/index.js
 import lodash4 from "lodash";
 
-// irpf_to_pdf/composers.js
+// irpf_report/composers.js
 import lodash2 from "lodash";
 
-// irpf_to_pdf/utils.js
+// irpf_report/utils.js
 import lodash from "lodash";
-var { map } = lodash;
-var hasOwn = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop);
-function getOtherLastPosition(operations, year, initialPosition) {
-  const listMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].reverse();
-  let lastRegister = {};
-  for (let i = 13 - initialPosition; i < listMonths.length; i++) {
-    if (Object.keys(operations[year][listMonths[i]]).length > 0) {
-      lastRegister = {
-        op: operations[year][listMonths[i]],
-        year,
-        month: listMonths[i]
-      };
-      break;
-    }
-  }
-  return lastRegister;
-}
-function getLastOrFirstPositionYear(operations, year, sort = 1) {
-  const listMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-  if (sort === -1) {
-    listMonths.reverse();
-  }
-  let lastRegister = {};
-  for (let i = 0; i < listMonths.length; i++) {
-    if (Object.keys(operations[year][listMonths[i]]).length > 0) {
-      lastRegister = {
-        op: operations[year][listMonths[i]],
-        year,
-        month: listMonths[i]
-      };
-      break;
-    }
-  }
-  return lastRegister;
-}
-function sumAccumulator(operations, year, keySum, breakMonth = false) {
-  let acc = 0;
-  const op = operations[year];
-  map(op, (month, indexMonth) => {
-    if (Object.keys(month).length > 0) {
-      if (breakMonth && breakMonth <= indexMonth) {
-        acc += month[keySum];
-      } else {
-        acc += month[keySum];
-      }
-    }
-  });
-  return acc;
-}
-function subtractionLosses(valueA, valueB) {
-  if (valueA >= valueB) {
-    return 0;
-  }
-  return valueB - valueA;
-}
-function getNode(object, key) {
-  if (hasOwn(object, key)) {
-    return object[key];
-  } else {
-    return 0;
-  }
-}
-function taxCal(value, percent) {
-  if (value > 0) {
-    return convertCurrencyReal(value * percent);
-  }
-  return convertCurrencyReal(0);
-}
-function convertCurrencyReal(value) {
-  try {
-    return value.toLocaleString("pt-br", {
-      minimumFractionDigits: 2,
-      style: "currency",
-      currency: "BRL"
-    });
-  } catch (error) {
-    return "R$ 0,00";
-  }
-}
-function getCodes(classe) {
-  let group = "-";
-  let cod = "-";
-  let locale = "105 - Brasil";
-  switch (classe) {
-    case "ETF":
-      group = "07";
-      cod = "06";
-      break;
-    case "BDR":
-      group = "04";
-      cod = "04";
-      break;
-    case "Criptomoeda":
-      group = "08";
-      cod = "99";
-      break;
-    case "A\xE7\xE3o":
-      group = "03";
-      cod = "01";
-      break;
-    case "FI-INFRA":
-      group = "07";
-      cod = "99";
-      break;
-    case "FII":
-      group = "07";
-      cod = "03";
-      break;
-    case "Fiagro":
-      group = "07";
-      cod = "02";
-      break;
-    case "STOCK":
-      group = "03";
-      cod = "01";
-      locale = "249 - Estados Unidos";
-      break;
-    case "REIT":
-      group = "03";
-      cod = "01";
-      locale = "249 - Estados Unidos";
-      break;
-    case "ETF-EXTERIOR":
-      group = "07";
-      cod = "09";
-      locale = "249 - Estados Unidos";
-      break;
-    case "Renda Fixa":
-      group = "04";
-      cod = "02";
-      break;
-    case "Renda Fixa - Outros":
-      group = "04";
-      cod = "02";
-      break;
-  }
-  return {
-    group,
-    cod,
-    locale
-  };
-}
-function isUnit(ticker, classe, classeCompare = "A\xE7\xE3o") {
-  if (classe !== classeCompare) {
-    return false;
-  }
-  if (typeof ticker !== "string" || ticker.length < 3) {
-    return false;
-  }
-  const upperTicker = ticker.toUpperCase();
-  return upperTicker.endsWith("11");
-}
-
-// irpf_to_pdf/vars.js
-var LIMIT_SWING_TRADE = 2e4;
-var TYPE_OPERATIONS_SELL = {
-  VENDA_DE_FII: "VENDA DE FII/FIAGRO",
-  //
-  DAY_TRADE: "DAY TRADE DE A\xC7\xC3O",
-  //
-  SWING_TRADE: "SWING TRADE DE A\xC7\xC3O",
-  //
-  VENDA_DE_ACAO_ESTRANGEIRA: "VENDA DE A\xC7\xC3O ESTRANGEIRA",
-  VENDA_DE_BDR: "VENDA DE BDR",
-  //
-  VENDA_DE_ETF: "VENDA DE ETF",
-  //
-  VENDA_DE_FI_INFRA: "VENDA DE FI INFRA",
-  //
-  VENDA_DE_CRIPTOMOEDA: "VENDA DE CRIPTOMOEDA",
-  DIREITOS_DE_SUBSCRICAO: "DIREITOS DE SUBSCRI\xC7\xC3O"
-  //
-};
-var MONTHS_LABEL = {
-  1: "Janeiro",
-  2: "Fevereiro",
-  3: "Mar\xE7o",
-  4: "Abril",
-  5: "Maio",
-  6: "Junho",
-  7: "Julho",
-  8: "Agosto",
-  9: "Setembro",
-  10: "Outubro",
-  11: "Novembro",
-  12: "Dezembro"
-};
-var CNPJ_B3 = "09.346.601/0001-25";
-var NAME_B3 = "B3 S.A. \u2013 BRASIL, BOLSA, BALC\xC3O";
-var DOC_DEFINITION_OPERATIONS = {
-  OPERATIONS_FII: "OPERATIONS_FII",
-  OPERATIONS_COMUNS_DAYTRADE: "OPERATIONS_COMUNS_DAYTRADE"
-};
 
 // functions/index.js
 import moment from "moment-timezone";
 import _lodash from "lodash";
-var { map: map2 } = _lodash;
+var { map } = _lodash;
 function getMonths(cod) {
   const months = {
     0: "janeiro",
@@ -460,7 +290,7 @@ var composeNumberTwoDecimal = (number) => {
   }
   return number;
 };
-function convertCurrencyReal2(value, currency = true, isCript = false, customDecimal = 6) {
+function convertCurrencyReal(value, currency = true, isCript = false, customDecimal = 6) {
   if (currency) {
     return (value || 0).toLocaleString("pt-br", {
       minimumFractionDigits: isCript ? customDecimal : 2,
@@ -577,9 +407,9 @@ var getFullShortDates = (walletHistory, now = /* @__PURE__ */ new Date()) => {
 };
 var getFinishPositionsCDB = (historic) => {
   let finishPositions = [];
-  map2(
+  map(
     historic,
-    (itemForYear) => map2(itemForYear, (itemForMonth) => {
+    (itemForYear) => map(itemForYear, (itemForMonth) => {
       if ("finishPosition" in itemForMonth) {
         finishPositions = [
           ...finishPositions,
@@ -613,7 +443,7 @@ var getLastAvailablePositionWallet = (walletHistory = {}) => {
   let lastYear;
   let lastMonth;
   yearsList.forEach((y) => {
-    map2(walletHistory[y], (h, m) => {
+    map(walletHistory[y], (h, m) => {
       if (h && Object.keys(h).length) {
         lastRegisterHistorycWallet = h;
         lastYear = y;
@@ -624,7 +454,192 @@ var getLastAvailablePositionWallet = (walletHistory = {}) => {
   return { lastRegisterHistorycWallet, lastYear, lastMonth };
 };
 
-// irpf_to_pdf/composers.js
+// irpf_report/utils.js
+var { map: map2 } = lodash;
+var hasOwn = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop);
+function getOtherLastPosition(operations, year, initialPosition) {
+  const listMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].reverse();
+  let lastRegister = {};
+  for (let i = 13 - initialPosition; i < listMonths.length; i++) {
+    if (Object.keys(operations[year][listMonths[i]]).length > 0) {
+      lastRegister = {
+        op: operations[year][listMonths[i]],
+        year,
+        month: listMonths[i]
+      };
+      break;
+    }
+  }
+  return lastRegister;
+}
+function getLastOrFirstPositionYear(operations, year, sort = 1) {
+  const listMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  if (sort === -1) {
+    listMonths.reverse();
+  }
+  let lastRegister = {};
+  for (let i = 0; i < listMonths.length; i++) {
+    if (Object.keys(operations[year][listMonths[i]]).length > 0) {
+      lastRegister = {
+        op: operations[year][listMonths[i]],
+        year,
+        month: listMonths[i]
+      };
+      break;
+    }
+  }
+  return lastRegister;
+}
+function sumAccumulator(operations, year, keySum, breakMonth = false) {
+  let acc = 0;
+  const op = operations[year];
+  map2(op, (month, indexMonth) => {
+    if (Object.keys(month).length > 0) {
+      if (breakMonth && breakMonth <= indexMonth) {
+        acc += month[keySum];
+      } else {
+        acc += month[keySum];
+      }
+    }
+  });
+  return acc;
+}
+function subtractionLosses(valueA, valueB) {
+  if (valueA >= valueB) {
+    return 0;
+  }
+  return valueB - valueA;
+}
+function getNode(object, key) {
+  if (hasOwn(object, key)) {
+    return object[key];
+  } else {
+    return 0;
+  }
+}
+function taxCal(value, percent) {
+  if (value > 0) {
+    return convertCurrencyReal(value * percent);
+  }
+  return convertCurrencyReal(0);
+}
+function getCodes(classe) {
+  let group = "-";
+  let cod = "-";
+  let locale = "105 - Brasil";
+  switch (classe) {
+    case "ETF":
+      group = "07";
+      cod = "06";
+      break;
+    case "BDR":
+      group = "04";
+      cod = "04";
+      break;
+    case "Criptomoeda":
+      group = "08";
+      cod = "99";
+      break;
+    case "A\xE7\xE3o":
+      group = "03";
+      cod = "01";
+      break;
+    case "FI-INFRA":
+      group = "07";
+      cod = "99";
+      break;
+    case "FII":
+      group = "07";
+      cod = "03";
+      break;
+    case "Fiagro":
+      group = "07";
+      cod = "02";
+      break;
+    case "STOCK":
+      group = "03";
+      cod = "01";
+      locale = "249 - Estados Unidos";
+      break;
+    case "REIT":
+      group = "03";
+      cod = "01";
+      locale = "249 - Estados Unidos";
+      break;
+    case "ETF-EXTERIOR":
+      group = "07";
+      cod = "09";
+      locale = "249 - Estados Unidos";
+      break;
+    case "Renda Fixa":
+      group = "04";
+      cod = "02";
+      break;
+    case "Renda Fixa - Outros":
+      group = "04";
+      cod = "02";
+      break;
+  }
+  return {
+    group,
+    cod,
+    locale
+  };
+}
+function isUnit(ticker, classe, classeCompare = "A\xE7\xE3o") {
+  if (classe !== classeCompare) {
+    return false;
+  }
+  if (typeof ticker !== "string" || ticker.length < 3) {
+    return false;
+  }
+  const upperTicker = ticker.toUpperCase();
+  return upperTicker.endsWith("11");
+}
+
+// irpf_report/vars.js
+var LIMIT_SWING_TRADE = 2e4;
+var LIMIT_SWING_TRADE_CRIPTO = 35e3;
+var TYPE_OPERATIONS_SELL = {
+  VENDA_DE_FII: "VENDA DE FII/FIAGRO",
+  //
+  DAY_TRADE: "DAY TRADE DE A\xC7\xC3O",
+  //
+  SWING_TRADE: "SWING TRADE DE A\xC7\xC3O",
+  //
+  VENDA_DE_ACAO_ESTRANGEIRA: "VENDA DE A\xC7\xC3O ESTRANGEIRA",
+  VENDA_DE_BDR: "VENDA DE BDR",
+  //
+  VENDA_DE_ETF: "VENDA DE ETF",
+  //
+  VENDA_DE_FI_INFRA: "VENDA DE FI INFRA",
+  //
+  VENDA_DE_CRIPTOMOEDA: "VENDA DE CRIPTOMOEDA",
+  DIREITOS_DE_SUBSCRICAO: "DIREITOS DE SUBSCRI\xC7\xC3O"
+  //
+};
+var MONTHS_LABEL = {
+  1: "Janeiro",
+  2: "Fevereiro",
+  3: "Mar\xE7o",
+  4: "Abril",
+  5: "Maio",
+  6: "Junho",
+  7: "Julho",
+  8: "Agosto",
+  9: "Setembro",
+  10: "Outubro",
+  11: "Novembro",
+  12: "Dezembro"
+};
+var CNPJ_B3 = "09.346.601/0001-25";
+var NAME_B3 = "B3 S.A. \u2013 BRASIL, BOLSA, BALC\xC3O";
+var DOC_DEFINITION_OPERATIONS = {
+  OPERATIONS_FII: "OPERATIONS_FII",
+  OPERATIONS_COMUNS_DAYTRADE: "OPERATIONS_COMUNS_DAYTRADE"
+};
+
+// irpf_report/composers.js
 var { sum, map: map3, sumBy, cloneDeep, groupBy } = lodash2;
 function composeOperationsFII(operations, yearAnalysis, lossesSalesFii) {
   let mountOperationsFII = 0;
@@ -750,7 +765,7 @@ function composeTableOperationsCriptos(operations) {
       map3(months, (op, operationName) => {
         switch (operationName) {
           case TYPE_OPERATIONS_SELL.VENDA_DE_CRIPTOMOEDA:
-            if (op.amountTransaction > LIMIT_SWING_TRADE) {
+            if (op.amountTransaction > LIMIT_SWING_TRADE_CRIPTO) {
               ops.dayTradeList.push(op);
             } else {
               ops.commonList.push(op);
@@ -1660,7 +1675,7 @@ function composeTableOperationsFII(tableOperationsFII, operationsFII, year) {
   return tableData;
 }
 
-// irpf_to_pdf/renders.js
+// irpf_report/renders.js
 import lodash3 from "lodash";
 var { map: map4, sumBy: sumBy2 } = lodash3;
 function renderLow20kMonth(SUM_SWING_TRADE_FREE, year) {
@@ -2276,7 +2291,7 @@ function renderRendimentsPrint(provents, SUM_SWING_TRADE_FREE_99, year) {
   return [title, content1, content2, content3, content4, content5];
 }
 
-// irpf_to_pdf/docGenerate.js
+// irpf_report/docGenerate.js
 function generatePdf(name, documentNumber, year, itensWalletFiltered, provents, bonifications, bonificationsWithFractions, SUM_SWING_TRADE_FREE_99, SUM_SWING_TRADE_FREE, operationsFull, SUM_SWING_TRADE_CRIPTO_FREE, rentals, operationsFII, lossesSalesFii, tableOperationsFII, reembolso, rendimentsCDB) {
   const bens = composeBensDireitos(itensWalletFiltered);
   const docDefinition = {
@@ -2520,9 +2535,69 @@ Exemplo de outras informa\xE7\xF5es que dever\xE1 procurar para sua declara\xE7\
   return docDefinition;
 }
 
-// irpf_to_pdf/index.js
-var { map: map5, groupBy: groupBy2 } = lodash4;
-function generateIRPF(yearChosen = 2022, nameChosen = "", documentNumberChosen = "", data = {}) {
+// irpf_report/schema.js
+var isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var REPORT_JSON_DEFAULTS = {
+  sells: {},
+  provents: {},
+  cdbs: {},
+  tds: {},
+  bonifications: {},
+  bonificationsWithFractions: {},
+  rentals: {},
+  reembolso: {}
+};
+function validateReportJSON(data) {
+  const warnings = [];
+  const source = isObject(data) ? data : {};
+  const value = {};
+  Object.keys(REPORT_JSON_DEFAULTS).forEach((key) => {
+    value[key] = isObject(source[key]) ? source[key] : REPORT_JSON_DEFAULTS[key];
+  });
+  value.itensWalletFiltered = Array.isArray(source.itensWalletFiltered) ? source.itensWalletFiltered : [];
+  if (!isObject(data)) {
+    warnings.push("reportJSON ausente ou n\xE3o-objeto; usando vazio");
+  }
+  Object.keys(REPORT_JSON_DEFAULTS).forEach((key) => {
+    if (!isObject(source[key])) {
+      warnings.push(`reportJSON.${key} ausente/inv\xE1lido; usando default`);
+    }
+  });
+  return { value, warnings };
+}
+
+// irpf_report/compose/items.js
+import _lodash2 from "lodash";
+var { map: map5, groupBy: groupBy2, sumBy: sumBy3, sortBy } = _lodash2;
+
+// irpf_report/compose/provents.js
+import _lodash3 from "lodash";
+var { map: map6, sumBy: sumBy4 } = _lodash3;
+
+// irpf_report/compose/sells.js
+import _lodash5 from "lodash";
+
+// wallet/wallet-business.js
+import _lodash4 from "lodash";
+import moment2 from "moment-timezone";
+var { map: map7, mean, cloneDeep: cloneDeep2, sumBy: sumBy5, sortBy: sortBy2, flatMap, orderBy } = _lodash4;
+
+// irpf_report/compose/sells.js
+var { groupBy: groupBy3, map: map8 } = _lodash5;
+
+// irpf_report/compose/cdbs.js
+import _lodash6 from "lodash";
+var { map: map9 } = _lodash6;
+
+// irpf_report/index.js
+var { map: map10, groupBy: groupBy4 } = lodash4;
+function generateIRPF({
+  year: yearChosen = 2022,
+  name: nameChosen = "",
+  documentNumber: documentNumberChosen = "",
+  data = {}
+} = {}) {
+  const { value: reportData } = validateReportJSON(data);
   const operationsFull = {};
   let itensWalletFiltered = [];
   let provents = {};
@@ -2540,23 +2615,23 @@ function generateIRPF(yearChosen = 2022, nameChosen = "", documentNumberChosen =
   let bonificationsWithFractions = {};
   let rentals = {};
   let reembolso = {};
-  itensWalletFiltered = data == null ? void 0 : data.itensWalletFiltered;
-  provents = composeProvents(data == null ? void 0 : data.provents);
-  const rendimentsTD = composeRendimentsTds((data == null ? void 0 : data.tds) || {});
+  itensWalletFiltered = reportData == null ? void 0 : reportData.itensWalletFiltered;
+  provents = composeProvents(reportData == null ? void 0 : reportData.provents);
+  const rendimentsTD = composeRendimentsTds((reportData == null ? void 0 : reportData.tds) || {});
   const rendimentsCDB = composeRendimentsCdbs(
-    (data == null ? void 0 : data.cdbs) || {},
+    (reportData == null ? void 0 : reportData.cdbs) || {},
     rendimentsTD.rendiments
   );
-  bonifications = (data == null ? void 0 : data.bonifications) || {};
-  bonificationsWithFractions = (data == null ? void 0 : data.bonificationsWithFractions) || {};
-  rentals = (data == null ? void 0 : data.rentals) || {};
-  reembolso = (data == null ? void 0 : data.reembolso) || {};
-  map5(
-    data.sells,
-    (year2, indexYear) => map5(year2, (month, indexMonth) => {
-      const filterOperations = groupBy2(month.operations, (x) => x.operation);
-      map5(filterOperations, (ops) => {
-        map5(ops, (op) => {
+  bonifications = (reportData == null ? void 0 : reportData.bonifications) || {};
+  bonificationsWithFractions = (reportData == null ? void 0 : reportData.bonificationsWithFractions) || {};
+  rentals = (reportData == null ? void 0 : reportData.rentals) || {};
+  reembolso = (reportData == null ? void 0 : reportData.reembolso) || {};
+  map10(
+    reportData.sells,
+    (year2, indexYear) => map10(year2, (month, indexMonth) => {
+      const filterOperations = groupBy4(month.operations, (x) => x.operation);
+      map10(filterOperations, (ops) => {
+        map10(ops, (op) => {
           composeOperations(
             operationsFull,
             indexMonth,
@@ -2593,7 +2668,7 @@ function generateIRPF(yearChosen = 2022, nameChosen = "", documentNumberChosen =
   return pdfDefinition;
 }
 
-// irpf_to_pdf/mocks/fullData.js
+// irpf_report/mocks/fullData.js
 var mockFullData2023 = {
   sells: {
     2022: {
@@ -12169,7 +12244,9 @@ var mockRicardo2025 = {
 };
 export {
   CLASS,
+  CLASS_ACOES,
   CLASS_EXTERNAL_LIST,
+  CLASS_FIXED_LIST,
   COLLECTION_NAME,
   EVENTS,
   JOBS,
@@ -12177,7 +12254,10 @@ export {
   MOVIMENTATIONS_SUBSCRIBERS,
   MOVIMENTATIONS_WITHOUT_SUBSCRIBERS,
   MYDASH_PREFIX,
+  OPERATIONS,
+  OPERATIONS_SALES,
   RENAME_TICKER_GOOGLE_SHEET,
+  SUBSCRIBERS_IDS,
   TABS,
   TRANSACTIONS,
   composeDateDefaultToShort,
@@ -12185,7 +12265,7 @@ export {
   composeNumberTwoDecimal,
   composeRanges,
   convertCurrencyDolar,
-  convertCurrencyReal2 as convertCurrencyReal,
+  convertCurrencyReal,
   convertDateTime,
   extractUserId,
   generateIRPF,

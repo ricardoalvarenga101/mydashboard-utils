@@ -5,6 +5,7 @@ import fs from 'fs'
 const entries = {
   index: 'index.js',
   functions: 'functions/index.js',
+  irpf_report: 'irpf_report/index.js',
   irpf_to_pdf: 'irpf_to_pdf/index.js',
   wallet: 'wallet/index.js'
 }

@@ -13,7 +13,7 @@ mydashboard-utils/
 ├─ wallet/
 │  ├─ index.js
 │  └─ wallet-business.js
-├─ irpf_to_pdf/
+├─ irpf_report/
 │  ├─ index.js
 │  └─ composers.js
 ├─ test/            # fixtures e testes de contrato (node --test)
@@ -33,7 +33,7 @@ npm install
 
 ## Build — gerar ESM (.mjs) e CJS (.cjs) por subpath
 
-O script `esbuild.config.mjs` cria builds separados para as entradas `index`, `functions`, `wallet` e `irpf_to_pdf`. Os bundles têm `lodash` e `moment-timezone` externalizados para reduzir o tamanho dos artefatos.
+O script `esbuild.config.mjs` cria builds separados para as entradas `index`, `functions`, `irpf_report`, `wallet` e o alias `irpf_to_pdf`. Os bundles têm `lodash` e `moment-timezone` externalizados para reduzir o tamanho dos artefatos.
 
 Execute:
 
@@ -44,7 +44,7 @@ npm run build
 Saída esperada `dist/`:
 
 ```
-index.mjs index.cjs functions.mjs functions.cjs wallet.mjs wallet.cjs irpf_to_pdf.mjs irpf_to_pdf.cjs
+index.mjs index.cjs functions.mjs functions.cjs irpf_report.mjs irpf_report.cjs irpf_to_pdf.mjs irpf_to_pdf.cjs wallet.mjs wallet.cjs
 ```
 
 ### Observações de build
@@ -59,7 +59,7 @@ index.mjs index.cjs functions.mjs functions.cjs wallet.mjs wallet.cjs irpf_to_pd
 ```bash
 # depois do build
 node -e "console.log(require('./dist/functions.cjs'))"
-node -e "console.log(require('./dist/irpf_to_pdf.cjs').generateIRPF ? 'generateIRPF ok' : 'missing')"
+node -e "console.log(require('./dist/irpf_report.cjs').generateIRPF ? 'generateIRPF ok' : 'missing')"
 ```
 
 ### 2) Testar imports ESM (Node >=14 com suporte a .mjs)
@@ -100,14 +100,14 @@ npm link mydashboard-utils
 ```js
 const { getFullShortDates, getCodesCDB } = require('mydashboard-utils/functions')
 const { composeTransactionsWallet } = require('mydashboard-utils/wallet')
-const { generateIRPF } = require('mydashboard-utils/irpf_to_pdf')
+const { generateIRPF } = require('mydashboard-utils/irpf_report')
 ```
 
 - ESM:
 ```js
 import { getFullShortDates, getCodesCDB } from 'mydashboard-utils/functions'
 import { composeTransactionsWallet } from 'mydashboard-utils/wallet'
-import { generateIRPF } from 'mydashboard-utils/irpf_to_pdf'
+import { generateIRPF } from 'mydashboard-utils/irpf_report'
 ```
 
 ## Publicação

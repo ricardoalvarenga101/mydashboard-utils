@@ -29,19 +29,193 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // irpf_to_pdf/index.js
 var irpf_to_pdf_exports = {};
 __export(irpf_to_pdf_exports, {
+  calculateProfit: () => calculateProfit,
+  composeAttrWithExternal: () => composeAttrWithExternal,
   generateIRPF: () => generateIRPF,
   getCodesCDB: () => getCodesCDB,
+  getRenderType: () => getRenderType,
+  irpfCheckNode: () => irpfCheckNode,
+  irpfComposeBonifications: () => irpfComposeBonifications,
+  irpfComposeCdbs: () => irpfComposeCdbs,
+  irpfComposeDescription: () => irpfComposeDescription,
+  irpfComposeItemsCDBToYear: () => irpfComposeItemsCDBToYear,
+  irpfComposeItemsToYear: () => irpfComposeItemsToYear,
+  irpfComposeProvents: () => irpfComposeProvents,
+  irpfComposeSells: () => irpfComposeSells,
+  irpfComposeTds: () => irpfComposeTds,
+  irpfFormatReportJSON: () => irpfFormatReportJSON,
+  isMany: () => isMany,
   sanitizeDescriptionBens: () => sanitizeDescriptionBens
 });
 module.exports = __toCommonJS(irpf_to_pdf_exports);
-var import_lodash5 = __toESM(require("lodash"), 1);
 
-// irpf_to_pdf/composers.js
+// irpf_report/index.js
+var import_lodash10 = __toESM(require("lodash"), 1);
+
+// irpf_report/composers.js
 var import_lodash3 = __toESM(require("lodash"), 1);
 
-// irpf_to_pdf/utils.js
+// irpf_report/utils.js
+var import_lodash2 = __toESM(require("lodash"), 1);
+
+// functions/index.js
+var import_moment_timezone = __toESM(require("moment-timezone"), 1);
 var import_lodash = __toESM(require("lodash"), 1);
+
+// constants.js
+var TRANSACTIONS = {
+  MOVIMENTATIONS_OPERATIONS: [
+    "Bonifica\xE7\xE3o em Ativos",
+    "Compra",
+    "Compra Direitos de Subscri\xE7\xE3o",
+    "Recibo de Subscri\xE7\xE3o em Andamento",
+    "Venda",
+    "Venda Direitos de Subscri\xE7\xE3o"
+  ],
+  PROVENTS_OPERATIONS: [
+    "Aluguel",
+    "Bonifica\xE7\xE3o em Fra\xE7\xF5es",
+    "Dividendo",
+    "JCP",
+    "Rendimento",
+    "Reembolso"
+  ],
+  BONIFICATION_IN_FRACTIONS: "Bonifica\xE7\xE3o em Fra\xE7\xF5es"
+};
+var CLASS = {
+  ACAO: "A\xE7\xE3o",
+  FII: "FII",
+  FIAGRO: "Fiagro",
+  FI_INFRA: "FI-INFRA",
+  BDR: "BDR",
+  ETF: "ETF",
+  STOCK: "STOCK",
+  REIT: "REIT",
+  ETF_EUA: "ETF-EXTERIOR",
+  RENDA_FIXA: "Renda Fixa",
+  CRIPTOMOEDA: "Criptomoeda",
+  RENDA_FIXA_OUTROS: "Renda Fixa - Outros"
+};
+var MOVIMENTATIONS_OPERATIONS_KEYS = {
+  BONIFICACAO: "Bonifica\xE7\xE3o em Ativos",
+  COMPRA: "Compra",
+  VENDA: "Venda",
+  COMPRA_DIREITO_SUBSCRICAO: "Compra Direitos de Subscri\xE7\xE3o",
+  RECIBO_DIREITO_SUBSCRICAO: "Recibo de Subscri\xE7\xE3o em Andamento",
+  VENDA_DIREITO_SUBSCRICAO: "Venda Direitos de Subscri\xE7\xE3o"
+};
+var OPERATIONS = {
+  VENDA: "Venda",
+  VENDA_DIREITOS: "Venda Direitos de Subscri\xE7\xE3o",
+  BONIFICACAO: "Bonifica\xE7\xE3o em Ativos",
+  COMPRA: "Compra",
+  COMPRA_DIREITOS: "Compra Direitos de Subscri\xE7\xE3o",
+  RECIBO_DIREITOS: "Recibo de Subscri\xE7\xE3o em Andamento"
+};
+var OPERATIONS_SALES = {
+  DAY_TRADE: "DAY TRADE",
+  SWING_TRADE: "SWING TRADE DE A\xC7\xC3O",
+  FII_FIAGRO: "VENDA DE FII/FIAGRO",
+  BDR: "VENDA DE BDR",
+  EXTERNAL: "VENDA DE A\xC7\xC3O ESTRANGEIRA",
+  ETF: "VENDA DE ETF",
+  CRIPTO: "VENDA DE CRIPTOMOEDA",
+  RENDA_FIXA: "RENDA FIXA",
+  FI_INFRA: "VENDA DE FI INFRA",
+  SUBSCRIBERS: "DIREITOS DE SUBSCRI\xC7\xC3O"
+};
+var MOVIMENTATIONS_SUBSCRIBERS = [
+  MOVIMENTATIONS_OPERATIONS_KEYS.COMPRA_DIREITO_SUBSCRICAO,
+  MOVIMENTATIONS_OPERATIONS_KEYS.VENDA_DIREITO_SUBSCRICAO,
+  MOVIMENTATIONS_OPERATIONS_KEYS.RECIBO_DIREITO_SUBSCRICAO
+];
+var CLASS_EXTERNAL_LIST = [CLASS.ETF_EUA, CLASS.REIT, CLASS.STOCK];
+var CLASS_ACOES = [CLASS.ACAO, CLASS.ETF];
+var CLASS_FIXED_LIST = [CLASS.RENDA_FIXA, CLASS.RENDA_FIXA_OUTROS];
+var SUBSCRIBERS_IDS = [12, 13, 14, 15];
+var MOVIMENTATIONS_WITHOUT_SUBSCRIBERS = [
+  MOVIMENTATIONS_OPERATIONS_KEYS.BONIFICACAO,
+  MOVIMENTATIONS_OPERATIONS_KEYS.COMPRA,
+  MOVIMENTATIONS_OPERATIONS_KEYS.VENDA
+];
+
+// functions/index.js
 var { map } = import_lodash.default;
+function convertCurrencyReal(value, currency = true, isCript = false, customDecimal = 6) {
+  if (currency) {
+    return (value || 0).toLocaleString("pt-br", {
+      minimumFractionDigits: isCript ? customDecimal : 2,
+      style: "currency",
+      currency: "BRL"
+    });
+  }
+  return value.toLocaleString("pt-br", {
+    minimumFractionDigits: isCript ? customDecimal : 2
+  });
+}
+function convertCurrencyDolar(value, currency = true, isCript = false, customDecimal = 6) {
+  if (currency) {
+    return (value || 0).toLocaleString("en-US", {
+      minimumFractionDigits: isCript ? customDecimal : 2,
+      style: "currency",
+      currency: "USD"
+    });
+  }
+  return value.toLocaleString("en-US", {
+    minimumFractionDigits: isCript ? customDecimal : 2
+  });
+}
+var mydash = () => {
+  const log = (message) => {
+    const staging = process.env.STAGING === "true";
+    return staging ? console.log(message) : null;
+  };
+  const normalizeBRDate = (stringDate) => {
+    try {
+      const currentDate = (0, import_moment_timezone.default)(stringDate, "DD/MM/YYYY").tz("America/Sao_Paulo").toISOString();
+      const shortDate = (0, import_moment_timezone.default)(currentDate).format("YYYYMMDD");
+      return { currentDate, shortDate };
+    } catch {
+      return {
+        currentDate: null,
+        shortDate: null
+      };
+    }
+  };
+  const sanitizeTickerName = (ticker) => ticker.replace("CRYPTO.", "");
+  const delay = async (d = 200) => {
+    return await new Promise((resolve) => setTimeout(() => resolve("delay"), d));
+  };
+  return {
+    log,
+    normalizeBRDate,
+    sanitizeTickerName,
+    delay
+  };
+};
+function sanitizeDescriptionBens(txt = "", ticker) {
+  return txt.replace(`(${ticker})`, "").trim();
+}
+var getCodesCDB = (type) => {
+  switch (type) {
+    case "LCI":
+    case "LCA":
+    case "LCD":
+    case "CRI":
+    case "CRA":
+    case "DEB\xCANTURE":
+      return "03";
+    case "CDB":
+    case "RDB":
+      return "02";
+    case "OUTROS":
+    case "LF":
+      return "99";
+  }
+};
+
+// irpf_report/utils.js
+var { map: map2 } = import_lodash2.default;
 var hasOwn = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop);
 function getOtherLastPosition(operations, year, initialPosition) {
   const listMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].reverse();
@@ -79,7 +253,7 @@ function getLastOrFirstPositionYear(operations, year, sort = 1) {
 function sumAccumulator(operations, year, keySum, breakMonth = false) {
   let acc = 0;
   const op = operations[year];
-  map(op, (month, indexMonth) => {
+  map2(op, (month, indexMonth) => {
     if (Object.keys(month).length > 0) {
       if (breakMonth && breakMonth <= indexMonth) {
         acc += month[keySum];
@@ -109,16 +283,24 @@ function taxCal(value, percent) {
   }
   return convertCurrencyReal(0);
 }
-function convertCurrencyReal(value) {
-  try {
-    return value.toLocaleString("pt-br", {
-      minimumFractionDigits: 2,
-      style: "currency",
-      currency: "BRL"
-    });
-  } catch (error) {
-    return "R$ 0,00";
+function composeNode(node, property, value) {
+  if (property in node) {
+    node[property] += value;
+  } else {
+    node = { ...node, [property]: value };
   }
+  return node;
+}
+function indexDataBase(dataBase) {
+  const map11 = /* @__PURE__ */ new Map();
+  if (Array.isArray(dataBase)) {
+    dataBase.forEach((item) => {
+      if (item && item.symbol !== void 0 && !map11.has(item.symbol)) {
+        map11.set(item.symbol, item);
+      }
+    });
+  }
+  return map11;
 }
 function getCodes(classe) {
   let group = "-";
@@ -194,8 +376,9 @@ function isUnit(ticker, classe, classeCompare = "A\xE7\xE3o") {
   return upperTicker.endsWith("11");
 }
 
-// irpf_to_pdf/vars.js
+// irpf_report/vars.js
 var LIMIT_SWING_TRADE = 2e4;
+var LIMIT_SWING_TRADE_CRIPTO = 35e3;
 var TYPE_OPERATIONS_SELL = {
   VENDA_DE_FII: "VENDA DE FII/FIAGRO",
   //
@@ -235,67 +418,7 @@ var DOC_DEFINITION_OPERATIONS = {
   OPERATIONS_COMUNS_DAYTRADE: "OPERATIONS_COMUNS_DAYTRADE"
 };
 
-// constants.js
-var CLASS = {
-  ACAO: "A\xE7\xE3o",
-  FII: "FII",
-  FIAGRO: "Fiagro",
-  FI_INFRA: "FI-INFRA",
-  BDR: "BDR",
-  ETF: "ETF",
-  STOCK: "STOCK",
-  REIT: "REIT",
-  ETF_EUA: "ETF-EXTERIOR",
-  RENDA_FIXA: "Renda Fixa",
-  CRIPTOMOEDA: "Criptomoeda",
-  RENDA_FIXA_OUTROS: "Renda Fixa - Outros"
-};
-var MOVIMENTATIONS_OPERATIONS_KEYS = {
-  BONIFICACAO: "Bonifica\xE7\xE3o em Ativos",
-  COMPRA: "Compra",
-  VENDA: "Venda",
-  COMPRA_DIREITO_SUBSCRICAO: "Compra Direitos de Subscri\xE7\xE3o",
-  RECIBO_DIREITO_SUBSCRICAO: "Recibo de Subscri\xE7\xE3o em Andamento",
-  VENDA_DIREITO_SUBSCRICAO: "Venda Direitos de Subscri\xE7\xE3o"
-};
-var MOVIMENTATIONS_SUBSCRIBERS = [
-  MOVIMENTATIONS_OPERATIONS_KEYS.COMPRA_DIREITO_SUBSCRICAO,
-  MOVIMENTATIONS_OPERATIONS_KEYS.VENDA_DIREITO_SUBSCRICAO,
-  MOVIMENTATIONS_OPERATIONS_KEYS.RECIBO_DIREITO_SUBSCRICAO
-];
-var CLASS_EXTERNAL_LIST = [CLASS.ETF_EUA, CLASS.REIT, CLASS.STOCK];
-var MOVIMENTATIONS_WITHOUT_SUBSCRIBERS = [
-  MOVIMENTATIONS_OPERATIONS_KEYS.BONIFICACAO,
-  MOVIMENTATIONS_OPERATIONS_KEYS.COMPRA,
-  MOVIMENTATIONS_OPERATIONS_KEYS.VENDA
-];
-
-// functions/index.js
-var import_moment_timezone = __toESM(require("moment-timezone"), 1);
-var import_lodash2 = __toESM(require("lodash"), 1);
-var { map: map2 } = import_lodash2.default;
-function sanitizeDescriptionBens(txt = "", ticker) {
-  return txt.replace(`(${ticker})`, "").trim();
-}
-var getCodesCDB = (type) => {
-  switch (type) {
-    case "LCI":
-    case "LCA":
-    case "LCD":
-    case "CRI":
-    case "CRA":
-    case "DEB\xCANTURE":
-      return "03";
-    case "CDB":
-    case "RDB":
-      return "02";
-    case "OUTROS":
-    case "LF":
-      return "99";
-  }
-};
-
-// irpf_to_pdf/composers.js
+// irpf_report/composers.js
 var { sum, map: map3, sumBy, cloneDeep, groupBy } = import_lodash3.default;
 function composeOperationsFII(operations, yearAnalysis, lossesSalesFii) {
   let mountOperationsFII = 0;
@@ -421,7 +544,7 @@ function composeTableOperationsCriptos(operations) {
       map3(months, (op, operationName) => {
         switch (operationName) {
           case TYPE_OPERATIONS_SELL.VENDA_DE_CRIPTOMOEDA:
-            if (op.amountTransaction > LIMIT_SWING_TRADE) {
+            if (op.amountTransaction > LIMIT_SWING_TRADE_CRIPTO) {
               ops.dayTradeList.push(op);
             } else {
               ops.commonList.push(op);
@@ -1331,7 +1454,7 @@ function composeTableOperationsFII(tableOperationsFII, operationsFII, year) {
   return tableData;
 }
 
-// irpf_to_pdf/renders.js
+// irpf_report/renders.js
 var import_lodash4 = __toESM(require("lodash"), 1);
 var { map: map4, sumBy: sumBy2 } = import_lodash4.default;
 function renderLow20kMonth(SUM_SWING_TRADE_FREE, year) {
@@ -1947,7 +2070,7 @@ function renderRendimentsPrint(provents, SUM_SWING_TRADE_FREE_99, year) {
   return [title, content1, content2, content3, content4, content5];
 }
 
-// irpf_to_pdf/docGenerate.js
+// irpf_report/docGenerate.js
 function generatePdf(name, documentNumber, year, itensWalletFiltered, provents, bonifications, bonificationsWithFractions, SUM_SWING_TRADE_FREE_99, SUM_SWING_TRADE_FREE, operationsFull, SUM_SWING_TRADE_CRIPTO_FREE, rentals, operationsFII, lossesSalesFii, tableOperationsFII, reembolso, rendimentsCDB) {
   const bens = composeBensDireitos(itensWalletFiltered);
   const docDefinition = {
@@ -2191,9 +2314,844 @@ Exemplo de outras informa\xE7\xF5es que dever\xE1 procurar para sua declara\xE7\
   return docDefinition;
 }
 
-// irpf_to_pdf/index.js
-var { map: map5, groupBy: groupBy2 } = import_lodash5.default;
-function generateIRPF(yearChosen = 2022, nameChosen = "", documentNumberChosen = "", data = {}) {
+// irpf_report/schema.js
+var isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var REPORT_JSON_DEFAULTS = {
+  sells: {},
+  provents: {},
+  cdbs: {},
+  tds: {},
+  bonifications: {},
+  bonificationsWithFractions: {},
+  rentals: {},
+  reembolso: {}
+};
+function validateReportJSON(data) {
+  const warnings = [];
+  const source = isObject(data) ? data : {};
+  const value = {};
+  Object.keys(REPORT_JSON_DEFAULTS).forEach((key) => {
+    value[key] = isObject(source[key]) ? source[key] : REPORT_JSON_DEFAULTS[key];
+  });
+  value.itensWalletFiltered = Array.isArray(source.itensWalletFiltered) ? source.itensWalletFiltered : [];
+  if (!isObject(data)) {
+    warnings.push("reportJSON ausente ou n\xE3o-objeto; usando vazio");
+  }
+  Object.keys(REPORT_JSON_DEFAULTS).forEach((key) => {
+    if (!isObject(source[key])) {
+      warnings.push(`reportJSON.${key} ausente/inv\xE1lido; usando default`);
+    }
+  });
+  return { value, warnings };
+}
+
+// irpf_report/compose/items.js
+var import_lodash5 = __toESM(require("lodash"), 1);
+
+// irpf_report/compose/description.js
+function irpfComposeDescription(classe, ticker, quantity, name, cnpj, pm, valueBuy, cambio = 1, bonification = 0, finishPosition = false, extensions = {}) {
+  try {
+    const composePm = pm;
+    const composeValueBuy = valueBuy;
+    const messageBonification = bonification ? `(SENDO QUE ${bonification} VIERAM DE BONIFICA\xC7\xD5ES)` : "";
+    if (CLASS_EXTERNAL_LIST.includes(classe)) {
+      if (finishPosition) {
+        return `(${ticker}) - ${quantity} ${getRenderType(classe, quantity)} DE ${name.toUpperCase()}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. CUSTO TOTAL DE AQUISI\xC7\xC3O DE R$0,00 (POSI\xC7\xC3O ENCERRADA)`;
+      }
+      return `(${ticker}) - ${quantity} ${getRenderType(classe, quantity)} DE ${name.toUpperCase()}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. PRE\xC7O M\xC9DIO DE ${convertCurrencyDolar(composePm)} E CUSTO TOTAL DE AQUISI\xC7\xC3O DE ${convertCurrencyDolar(composeValueBuy)} - (C\xC2MBIO DE ${convertCurrencyReal(cambio, true, false, 4)}) ${messageBonification}`;
+    } else if (CLASS_FIXED_LIST.includes(classe)) {
+      if (classe === CLASS.RENDA_FIXA_OUTROS) {
+        if (finishPosition) {
+          return `(${extensions.ticker}) APLICA\xC7\xC3O EM ${extensions.typeTitle.toUpperCase()}-${name.toUpperCase()} CNPJ: ${cnpj} COM SALDO DE R$0,00 (APLICA\xC7\xC3O RESGATADA)`;
+        }
+        return `(${extensions.ticker}) APLICA\xC7\xC3O EM ${extensions.typeTitle.toUpperCase()}-${name.toUpperCase()} CNPJ: ${cnpj} COM SALDO DE ##SALDO##`;
+      }
+      if (finishPosition) {
+        return `APLICA\xC7\xC3O EM ${name.toUpperCase()} NO CNPJ: ${cnpj} TOTALIZANDO ${convertCurrencyReal(quantity, false, true)} ${getRenderType(classe, quantity)}, COM CUSTO TOTAL DE AQUISI\xC7\xC3O DE R$0,00 (POSI\xC7\xC3O ENCERRADA)`;
+      }
+      return `APLICA\xC7\xC3O EM ${name.toUpperCase()} NO CNPJ: ${cnpj} TOTALIZANDO ${convertCurrencyReal(quantity, false, true)} ${getRenderType(classe, quantity)}, COM CUSTO TOTAL DE AQUISI\xC7\xC3O DE ${convertCurrencyReal(composeValueBuy)} ${messageBonification}`;
+    } else {
+      const number = parseInt(ticker.replace(/\D/g, ""));
+      if (SUBSCRIBERS_IDS.includes(number)) {
+        if (quantity <= 1) {
+          if (finishPosition) {
+            return `(${ticker}) - ${quantity} RECIBO DE SUBSCRI\xC7\xC3O DE ${name.toUpperCase()}, CNPJ: ${cnpj}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. CUSTO TOTAL DE AQUISI\xC7\xC3O DE R$0,00`;
+          }
+          return `(${ticker}) - ${quantity} RECIBO DE SUBSCRI\xC7\xC3O DE ${name.toUpperCase()}, CNPJ: ${cnpj}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. PRE\xC7O M\xC9DIO DE ${convertCurrencyReal(composePm)} E CUSTO TOTAL DE AQUISI\xC7\xC3O DE ${convertCurrencyReal(composeValueBuy)}`;
+        } else {
+          if (finishPosition) {
+            return `(${ticker}) - ${quantity} RECIBOS DE SUBSCRI\xC7\xD5ES DE ${name.toUpperCase()}, CNPJ: ${cnpj}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. CUSTO TOTAL DE AQUISI\xC7\xC3O DE R$0,00`;
+          }
+          return `(${ticker}) - ${quantity} RECIBOS DE SUBSCRI\xC7\xD5ES DE ${name.toUpperCase()}, CNPJ: ${cnpj}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. PRE\xC7O M\xC9DIO DE ${convertCurrencyReal(composePm)} E CUSTO TOTAL DE AQUISI\xC7\xC3O DE ${convertCurrencyReal(composeValueBuy)}`;
+        }
+      }
+      if (classe === CLASS.CRIPTOMOEDA) {
+        if (finishPosition) {
+          return `(${mydash().sanitizeTickerName(ticker)}) - ${quantity} ${getRenderType(classe, quantity)} DE ${name.toUpperCase()}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${mydash().sanitizeTickerName(ticker)}. CUSTO TOTAL DE AQUISI\xC7\xC3O DE R$0,00 (POSI\xC7\xC3O ENCERRADA)`;
+        }
+        return `(${mydash().sanitizeTickerName(ticker)}) - ${quantity} ${getRenderType(classe, quantity)} DE ${name.toUpperCase()}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${mydash().sanitizeTickerName(ticker)}. PRE\xC7O M\xC9DIO DE ${convertCurrencyReal(composePm)} E CUSTO TOTAL DE AQUISI\xC7\xC3O DE ${convertCurrencyReal(composeValueBuy)} ${messageBonification}`;
+      }
+      if (finishPosition) {
+        return `(${ticker}) - ${quantity} ${getRenderType(classe, quantity)} DE ${name.toUpperCase()}, CNPJ: ${cnpj}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. CUSTO TOTAL DE AQUISI\xC7\xC3O DE R$0,00 (POSI\xC7\xC3O ENCERRADA)`;
+      }
+      if (classe === CLASS.BDR) {
+        return `(${ticker}) - ${quantity} ${getRenderType(classe, quantity)} DE ${name.toUpperCase()}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. PRE\xC7O M\xC9DIO DE ${convertCurrencyReal(composePm)} E CUSTO TOTAL DE AQUISI\xC7\xC3O DE ${convertCurrencyReal(composeValueBuy)} ${messageBonification}`;
+      }
+      return `(${ticker}) - ${quantity} ${getRenderType(classe, quantity)} DE ${name.toUpperCase()}, CNPJ: ${cnpj}, C\xD3DIGO DE NEGOCIA\xC7\xC3O: ${ticker}. PRE\xC7O M\xC9DIO DE ${convertCurrencyReal(composePm)} E CUSTO TOTAL DE AQUISI\xC7\xC3O DE ${convertCurrencyReal(composeValueBuy)} ${messageBonification}`;
+    }
+  } catch {
+    return "-";
+  }
+}
+function getRenderType(classe, qtd) {
+  switch (classe) {
+    case "A\xE7\xE3o":
+    case "ETF":
+    case "ETF-EXTERIOR":
+    case "STOCK":
+    case "REIT":
+      return isMany(qtd) ? "A\xC7\xD5ES" : "A\xC7\xC3O";
+    case "FII":
+    case "FI-INFRA":
+    case "Fiagro":
+      return isMany(qtd) ? "COTAS" : "COTA";
+    default:
+      return isMany(qtd) ? "UNIDADES" : "UNIDADE";
+  }
+}
+function isMany(qtd) {
+  return qtd > 1;
+}
+
+// irpf_report/compose/items.js
+var { map: map5, groupBy: groupBy2, sumBy: sumBy3, sortBy } = import_lodash5.default;
+var irpfComposeItemsCDBToYear = (items, walletIRPF, year, cdbs, finishPositions = []) => {
+  const walletIPRFList = [];
+  const oldYear = Number(year) - 1;
+  const finishPositionList = finishPositions.filter((f) => f.year === year);
+  map5(items, (active, ticker) => {
+    let pastYear = 0;
+    const databaseItem = cdbs.filter((d) => d.ticker === ticker);
+    if (!["cdbResume", "cdbSales", "finishPosition"].includes(ticker)) {
+      if (finishPositionList.length) {
+        if (!(year - 1 in walletIRPF.itensWalletFiltered)) {
+          return null;
+        }
+        finishPositionList.forEach((f) => {
+          const bensHistoryPast = walletIRPF.itensWalletFiltered[year - 1].filter((w) => w.ticker === f.ticker);
+          const _databaseHist = cdbs.filter((d) => d.ticker === f.ticker);
+          if (bensHistoryPast.length) {
+            const oldHistory = bensHistoryPast[0];
+            const docNumber = oldHistory.document_number_principal;
+            const hasExist = walletIPRFList.filter(
+              (w) => w.ticker === oldHistory.ticker
+            );
+            if (!hasExist.length) {
+              walletIPRFList.push({
+                qtd: 1,
+                classe: oldHistory.classe,
+                ticker: f.ticker,
+                investiment: oldHistory.investiment,
+                averageCambio: 0,
+                name: oldHistory.name,
+                description: irpfComposeDescription(
+                  oldHistory.classe,
+                  f.ticker,
+                  oldHistory.qtd,
+                  oldHistory.name,
+                  docNumber,
+                  oldHistory.pm,
+                  oldHistory.investiment,
+                  0,
+                  0,
+                  true,
+                  _databaseHist[0]
+                ),
+                document_number_principal: oldHistory.document_number_principal,
+                document_number_admin: oldHistory.document_number_principal,
+                pm: 0,
+                this_year: 0,
+                past_year: oldHistory.this_year,
+                type: databaseItem[0].typeTitle,
+                uniqueCode: `${databaseItem[0].typeTitle}-${databaseItem[0].emissor}-${databaseItem[0].documentNumber}-${databaseItem[0].formaTitle}--${databaseItem[0].indexadorTitle}`
+              });
+            }
+          }
+        });
+      }
+      if (oldYear in walletIRPF.itensWalletFiltered) {
+        const _hasExistTicker = walletIRPF.itensWalletFiltered[oldYear].filter(
+          (t) => t.ticker === ticker
+        );
+        if (_hasExistTicker.length) {
+          pastYear = _hasExistTicker[0].this_year || 0;
+        }
+      }
+      let _documentNumberActive = "";
+      try {
+        _documentNumberActive = databaseItem[0].documentNumber;
+      } catch (error) {
+        console.log(error);
+      }
+      if ([0].includes(pastYear) && !active.totalAmount) {
+        return null;
+      }
+      const hasFinishPosition = finishPositionList.filter(
+        (f) => f.ticker === ticker
+      );
+      if (hasFinishPosition.length) {
+        return null;
+      }
+      const selectedItemCdb = databaseItem[0];
+      walletIPRFList.push({
+        qtd: 1,
+        classe: databaseItem[0].type,
+        ticker,
+        investiment: active.totalAmount,
+        averageCambio: 0,
+        name: databaseItem[0].emissor,
+        description: irpfComposeDescription(
+          databaseItem[0].type,
+          ticker,
+          1,
+          databaseItem[0].emissor,
+          _documentNumberActive,
+          0,
+          active.totalAmount,
+          0,
+          0,
+          false,
+          databaseItem[0]
+        ),
+        document_number_principal: _documentNumberActive,
+        document_number_admin: _documentNumberActive,
+        pm: 0,
+        this_year: active.totalAmount,
+        past_year: pastYear,
+        type: databaseItem[0].typeTitle,
+        uniqueCode: `${selectedItemCdb.typeTitle}-${selectedItemCdb.emissor}-${selectedItemCdb.documentNumber}-${selectedItemCdb.formaTitle}--${selectedItemCdb.indexadorTitle}`
+      });
+    }
+  });
+  const walletIRPFObjectGrouped = groupBy2(walletIPRFList, "uniqueCode");
+  const walletIPRFListGrouped = [];
+  map5(walletIRPFObjectGrouped, (itemsGrouped) => {
+    const investimentSum = sumBy3(itemsGrouped, "investiment");
+    const pastYearSum = sumBy3(itemsGrouped, "past_year");
+    const thisYearSum = sumBy3(itemsGrouped, "this_year");
+    const newObjectCdb = {
+      ...itemsGrouped[0],
+      investiment: convertCurrencyReal(investimentSum),
+      past_year: convertCurrencyReal(pastYearSum),
+      this_year: convertCurrencyReal(thisYearSum)
+    };
+    delete newObjectCdb.uniqueCode;
+    newObjectCdb.description = newObjectCdb.description.replace(
+      "##SALDO##",
+      convertCurrencyReal(thisYearSum)
+    );
+    walletIPRFListGrouped.push(newObjectCdb);
+  });
+  walletIPRFListGrouped.forEach((item) => {
+    item.group = getCodes(item.classe).group;
+    item.code = getCodesCDB(item.type);
+  });
+  if ("itensWalletFiltered" in walletIRPF && year in walletIRPF.itensWalletFiltered) {
+    walletIRPF.itensWalletFiltered[year] = [
+      ...walletIRPF.itensWalletFiltered[year],
+      ...sortBy(walletIPRFListGrouped, ["group", "classe"])
+    ];
+  } else {
+    walletIRPF.itensWalletFiltered[year] = [
+      ...sortBy(walletIPRFListGrouped, ["group", "classe"])
+    ];
+  }
+};
+var irpfComposeItemsToYear = (items, walletIRPF, year, database, userData = []) => {
+  const walletIPRFList = [];
+  const oldYear = Number(year) - 1;
+  let finishPositionList = [];
+  const dataBaseMap = indexDataBase(database);
+  map5(items, (active, ticker) => {
+    var _a, _b;
+    let pastYear = convertCurrencyReal(0);
+    const databaseItem = dataBaseMap.get(ticker);
+    if (ticker === "finishPosition") {
+      finishPositionList = [...items[ticker]];
+    }
+    const hasFinishPositionInThisYear = finishPositionList.filter(
+      (f) => f.year === year
+    );
+    if (hasFinishPositionInThisYear.length) {
+      if (!(year - 1 in walletIRPF.itensWalletFiltered)) {
+        return null;
+      }
+      hasFinishPositionInThisYear.forEach((f) => {
+        var _a2, _b2;
+        const bensHistoryPast = walletIRPF.itensWalletFiltered[year - 1].filter((w) => w.ticker === f.ticker);
+        if (bensHistoryPast.length) {
+          const oldHistory = bensHistoryPast[0];
+          const docNumber = oldHistory.classe === CLASS.RENDA_FIXA || oldHistory.classe === CLASS.BDR || oldHistory.classe === CLASS.ETF ? ((_b2 = (_a2 = userData[0]) == null ? void 0 : _a2.settings) == null ? void 0 : _b2.exchangeDocumentNumber) || "(n\xE3o informado)" : oldHistory.document_number_admin ? oldHistory.document_number_admin : oldHistory.document_number_principal;
+          const hasExist = walletIPRFList.filter(
+            (w) => w.ticker === oldHistory.ticker
+          );
+          if (!hasExist.length) {
+            walletIPRFList.push({
+              qtd: oldHistory.qtd,
+              classe: oldHistory.classe,
+              ticker: oldHistory.ticker,
+              investiment: oldHistory.investiment,
+              averageCambio: oldHistory.averageCambio,
+              name: oldHistory.name,
+              description: irpfComposeDescription(
+                oldHistory.classe,
+                oldHistory.ticker,
+                oldHistory.qtd,
+                oldHistory.name,
+                docNumber,
+                oldHistory.pm,
+                oldHistory.investiment,
+                0,
+                0,
+                true
+              ),
+              document_number_principal: oldHistory.classe === CLASS.RENDA_FIXA || oldHistory.classe === CLASS.BDR ? docNumber : oldHistory.document_number_principal,
+              document_number_admin: oldHistory.classe === CLASS.RENDA_FIXA || oldHistory.classe === CLASS.BDR ? docNumber : oldHistory.document_number_admin,
+              pm: oldHistory.pm,
+              this_year: "R$0,00",
+              past_year: oldHistory.this_year
+            });
+          }
+        }
+      });
+    }
+    if (!databaseItem) {
+      return null;
+    }
+    if (oldYear in walletIRPF.itensWalletFiltered) {
+      const _hasExistTicker = walletIRPF.itensWalletFiltered[oldYear].filter(
+        (t) => t.ticker === ticker
+      );
+      if (_hasExistTicker.length) {
+        pastYear = _hasExistTicker[0].this_year || "R$ 0,00";
+      }
+    }
+    const _documentNumberActive = active.type === CLASS.RENDA_FIXA || active.type === CLASS.BDR || active.type === CLASS.ETF ? ((_b = (_a = userData[0]) == null ? void 0 : _a.settings) == null ? void 0 : _b.exchangeDocumentNumber) || "(n\xE3o informado)" : databaseItem.adminDocumentNumber ? databaseItem.adminDocumentNumber : databaseItem.documentNumber;
+    if (ticker !== "walletResume" && ticker !== "finishPosition") {
+      walletIPRFList.push({
+        qtd: active.totalQtd,
+        classe: active.type,
+        ticker: active.ticker,
+        investiment: convertCurrencyReal(active.totalAmountWithCambio),
+        averageCambio: convertCurrencyReal(active.ptaxAverage),
+        name: active.name,
+        description: irpfComposeDescription(
+          active.type,
+          ticker,
+          active.totalQtd,
+          active.name,
+          _documentNumberActive,
+          active.pm,
+          CLASS_EXTERNAL_LIST.includes(active.type) ? active.totalAmount : active.totalAmountWithCambio,
+          active.ptaxAverage,
+          active.totalAmountBonification
+        ),
+        document_number_principal: active.type === CLASS.RENDA_FIXA || active.type === CLASS.BDR || active.type === CLASS.ETF ? _documentNumberActive : databaseItem.documentNumber,
+        document_number_admin: active.type === CLASS.RENDA_FIXA || active.type === CLASS.BDR || active.type === CLASS.ETF ? _documentNumberActive : databaseItem.adminDocumentNumber,
+        pm: convertCurrencyReal(active.pm),
+        this_year: convertCurrencyReal(active.totalAmountWithCambio),
+        past_year: pastYear
+      });
+    }
+  });
+  walletIPRFList.forEach((item) => {
+    item.group = getCodes(item.classe).group;
+    item.code = getCodes(item.classe).cod;
+  });
+  walletIRPF.itensWalletFiltered[year] = sortBy(walletIPRFList, [
+    "group",
+    "ticker"
+  ]);
+};
+
+// irpf_report/compose/provents.js
+var import_lodash6 = __toESM(require("lodash"), 1);
+var { map: map6, sumBy: sumBy4 } = import_lodash6.default;
+var composeAttrWithExternal = (isExternal, tickers, tckr, pvt, _month, nodeKey, nodeAmount) => {
+  if (!isExternal) {
+    tickers[tckr][nodeKey].push(pvt.totalLiquid);
+    tickers[tckr][nodeAmount] += pvt.totalLiquid;
+  } else {
+    tickers.external[tckr][nodeKey].push(pvt.totalAmountWithCambio);
+    tickers.external[tckr][nodeAmount] += pvt.totalAmountWithCambio;
+    tickers.external[tckr].amountTax += ((pvt.taxes || 0) + (pvt.irrf || 0)) * (pvt.ptax || 1);
+    tickers.external[tckr].dividendPerMonth = composeNode(
+      tickers.external[tckr].dividendPerMonth,
+      _month,
+      pvt.amount * (pvt.ptax || 1)
+    );
+    tickers.external[tckr].taxPerMonth = composeNode(
+      tickers.external[tckr].taxPerMonth,
+      _month,
+      ((pvt.taxes || 0) + (pvt.irrf || 0)) * (pvt.ptax || 1)
+    );
+    tickers.external[tckr].cambioMonth = composeNode(
+      tickers.external[tckr].cambioMonth,
+      _month,
+      pvt.ptax
+    );
+    tickers.external[tckr].amountMonth = composeNode(
+      tickers.external[tckr].amountMonth,
+      _month,
+      pvt.amount * (pvt.ptax || 1)
+    );
+  }
+};
+var irpfComposeProvents = (walletProvents, dataBase, userData = [], externalSells = {}) => {
+  try {
+    const tickers = {};
+    const rentals = {};
+    const bonificationWithFractions = {};
+    const reembolso = {};
+    const dataBaseMap = indexDataBase(dataBase);
+    map6(walletProvents, (pvts, tckr) => {
+      pvts.forEach((pvt) => {
+        var _a, _b;
+        const _month = pvt.month;
+        const isExternal = [...CLASS_EXTERNAL_LIST, CLASS.BDR].includes(
+          pvt.type
+        );
+        const databaseItem = dataBaseMap.get(tckr);
+        if (!databaseItem) {
+          return tickers;
+        }
+        if (!(tckr in tickers)) {
+          if (!isExternal) {
+            const docNumber = ((_b = (_a = userData[0]) == null ? void 0 : _a.settings) == null ? void 0 : _b.exchangeDocumentNumber) || "(n\xE3o informado)";
+            tickers[tckr] = {
+              amountBuy: 0,
+              rentals: [],
+              amountRental: 0,
+              reembolso: [],
+              amountReembolso: 0,
+              bonification: [],
+              amountBonification: 0,
+              dividends: [],
+              amountDividend: 0,
+              jcp: [],
+              amountJcp: 0,
+              rendiments: [],
+              amountRendiment: 0,
+              rendimentJCP: [],
+              amountRendimentJCP: 0,
+              name: pvt.name,
+              document_number_principal: pvt.type === CLASS.RENDA_FIXA ? docNumber : databaseItem.documentNumber,
+              document_number_admin: pvt.type === CLASS.RENDA_FIXA ? docNumber : databaseItem.adminDocumentNumber
+            };
+          } else {
+            if ("external" in tickers) {
+              if (!(tckr in tickers.external)) {
+                tickers.external[tckr] = {
+                  amountBuy: sumBy4(externalSells[tckr], "amountProfitSales"),
+                  rentals: [],
+                  amountRental: 0,
+                  bonification: [],
+                  amountBonification: 0,
+                  dividends: [],
+                  amountDividend: 0,
+                  jcp: [],
+                  amountJcp: 0,
+                  rendiments: [],
+                  amountRendiment: 0,
+                  rendimentJCP: [],
+                  amountRendimentJCP: 0,
+                  name: pvt.name,
+                  document_number_principal: databaseItem.documentNumber,
+                  document_number_admin: databaseItem.adminDocumentNumber,
+                  amountTax: 0,
+                  dividendPerMonth: {},
+                  taxPerMonth: {},
+                  cambioMonth: {},
+                  amountMonth: {}
+                };
+              }
+            } else {
+              tickers.external = {
+                [tckr]: {
+                  amountBuy: sumBy4(externalSells[tckr], "amountProfitSales"),
+                  rentals: [],
+                  amountRental: 0,
+                  bonification: [],
+                  amountBonification: 0,
+                  dividends: [],
+                  amountDividend: 0,
+                  jcp: [],
+                  amountJcp: 0,
+                  rendiments: [],
+                  amountRendiment: 0,
+                  rendimentJCP: [],
+                  amountRendimentJCP: 0,
+                  name: pvt.name,
+                  document_number_principal: databaseItem.documentNumber,
+                  document_number_admin: databaseItem.adminDocumentNumber,
+                  amountTax: 0,
+                  dividendPerMonth: {},
+                  taxPerMonth: {},
+                  cambioMonth: {},
+                  amountMonth: {}
+                }
+              };
+            }
+          }
+        }
+        switch (pvt.movimentation) {
+          case TRANSACTIONS.PROVENTS_OPERATIONS[2]:
+            composeAttrWithExternal(
+              isExternal,
+              tickers,
+              tckr,
+              pvt,
+              _month,
+              "dividends",
+              "amountDividend"
+            );
+            break;
+          case TRANSACTIONS.PROVENTS_OPERATIONS[4]:
+            if (CLASS_ACOES.includes(pvt.type)) {
+              tickers[tckr].rendimentJCP.push(pvt.totalLiquid);
+              tickers[tckr].amountRendimentJCP += pvt.totalLiquid;
+            } else {
+              composeAttrWithExternal(
+                isExternal,
+                tickers,
+                tckr,
+                pvt,
+                _month,
+                "rendiments",
+                "amountRendiment"
+              );
+            }
+            break;
+          case TRANSACTIONS.PROVENTS_OPERATIONS[3]:
+            composeAttrWithExternal(
+              isExternal,
+              tickers,
+              tckr,
+              pvt,
+              _month,
+              "jcp",
+              "amountJcp"
+            );
+            break;
+          case TRANSACTIONS.PROVENTS_OPERATIONS[1]:
+            composeAttrWithExternal(
+              isExternal,
+              tickers,
+              tckr,
+              pvt,
+              _month,
+              "bonification",
+              "amountBonification"
+            );
+            bonificationWithFractions[tckr] = {
+              name: pvt.name,
+              amount: tickers[tckr].amountBonification,
+              cnpj: tickers[tckr].document_number_admin ? tickers[tckr].document_number_admin : tickers[tckr].document_number_principal
+            };
+            break;
+          case TRANSACTIONS.PROVENTS_OPERATIONS[0]:
+            composeAttrWithExternal(
+              isExternal,
+              tickers,
+              tckr,
+              pvt,
+              _month,
+              "rentals",
+              "amountRental"
+            );
+            rentals[tckr] = {
+              name: pvt.name,
+              amount: tickers[tckr].amountRental,
+              cnpj: tickers[tckr].document_number_admin ? tickers[tckr].document_number_admin : tickers[tckr].document_number_principal
+            };
+            break;
+          case TRANSACTIONS.PROVENTS_OPERATIONS[5]:
+            composeAttrWithExternal(
+              isExternal,
+              tickers,
+              tckr,
+              pvt,
+              _month,
+              "reembolso",
+              "amountReembolso"
+            );
+            reembolso[tckr] = {
+              name: pvt.name,
+              amount: tickers[tckr].amountReembolso,
+              cnpj: tickers[tckr].document_number_admin ? tickers[tckr].document_number_admin : tickers[tckr].document_number_principal
+            };
+            break;
+        }
+      });
+    });
+    map6(externalSells, (sales, tckr) => {
+      var _a;
+      if (tickers.external && tckr in tickers.external) {
+        return tickers;
+      }
+      const databaseItem = dataBaseMap.get(tckr);
+      if (!databaseItem) {
+        return tickers;
+      }
+      if (!tickers.external) {
+        tickers.external = {};
+      }
+      tickers.external[tckr] = {
+        amountBuy: sumBy4(sales, "amountProfitSales"),
+        rentals: [],
+        amountRental: 0,
+        bonification: [],
+        amountBonification: 0,
+        dividends: [],
+        amountDividend: 0,
+        jcp: [],
+        amountJcp: 0,
+        rendiments: [],
+        amountRendiment: 0,
+        rendimentJCP: [],
+        amountRendimentJCP: 0,
+        name: ((_a = sales[0]) == null ? void 0 : _a.name) || (databaseItem == null ? void 0 : databaseItem.longName),
+        document_number_principal: databaseItem.documentNumber,
+        document_number_admin: databaseItem.adminDocumentNumber,
+        amountTax: 0,
+        dividendPerMonth: {},
+        taxPerMonth: {},
+        cambioMonth: {},
+        amountMonth: {}
+      };
+    });
+    return { ...tickers, rentals, bonificationWithFractions, reembolso };
+  } catch (error) {
+    return error;
+  }
+};
+
+// irpf_report/compose/sells.js
+var import_lodash8 = __toESM(require("lodash"), 1);
+
+// wallet/wallet-business.js
+var import_lodash7 = __toESM(require("lodash"), 1);
+var import_moment_timezone2 = __toESM(require("moment-timezone"), 1);
+var { map: map7, mean, cloneDeep: cloneDeep2, sumBy: sumBy5, sortBy: sortBy2, flatMap, orderBy } = import_lodash7.default;
+function composeOperationSalesDefault(classe = null, operation = null) {
+  switch (classe) {
+    case CLASS.FI_INFRA:
+      return OPERATIONS_SALES.FI_INFRA;
+    case CLASS.ACAO:
+      return OPERATIONS_SALES.SWING_TRADE;
+    case CLASS.FII:
+    case CLASS.FIAGRO:
+      return OPERATIONS_SALES.FII_FIAGRO;
+    case CLASS.BDR:
+      return OPERATIONS_SALES.BDR;
+    case CLASS.ETF:
+      return OPERATIONS_SALES.ETF;
+    case CLASS.STOCK:
+    case CLASS.REIT:
+    case CLASS.ETF_EUA:
+      return OPERATIONS_SALES.EXTERNAL;
+    case CLASS.RENDA_FIXA:
+      return OPERATIONS_SALES.RENDA_FIXA;
+    case CLASS.CRIPTOMOEDA:
+      return OPERATIONS_SALES.CRIPTO;
+    case null:
+      if (operation === OPERATIONS.VENDA_DIREITOS) {
+        return OPERATIONS_SALES.SUBSCRIBERS;
+      }
+      break;
+    default:
+      return OPERATIONS_SALES.SWING_TRADE;
+  }
+}
+
+// irpf_report/compose/sells.js
+var { groupBy: groupBy3, map: map8 } = import_lodash8.default;
+var calculateProfit = (salesItem) => {
+  const _pmBefore = Number((salesItem.pmBefore || 0).toFixed(4));
+  const _amount = (salesItem.unitPrice - _pmBefore) * salesItem.quantity;
+  const _profit = Number(_amount.toFixed(4)) - (salesItem.taxes + (salesItem.irrf || 0));
+  return _profit;
+};
+var irpfComposeSells = (walletSales, dataBase) => {
+  const _walletSalesTreat = {};
+  const _walletSalesGroupMonth = groupBy3(walletSales, "month");
+  const dataBaseMap = indexDataBase(dataBase);
+  map8(_walletSalesGroupMonth, (ops, month) => {
+    const _operations = [];
+    ops.forEach((op) => {
+      const databaseItem = dataBaseMap.get(op.ticker);
+      if (databaseItem) {
+        _operations.push({
+          classe: op.type,
+          ticker: op.ticker,
+          name: op.name,
+          type: [CLASS.RENDA_FIXA, CLASS.RENDA_FIXA_OUTROS].includes(op.type) ? "Renda Fixa" : "Renda Vari\xE1vel",
+          value: calculateProfit(op),
+          operation: Object.values(OPERATIONS_SALES).includes(
+            "movimentationSales" in op ? op.movimentationSales : op.movimentation
+          ) ? op.movimentationSales : composeOperationSalesDefault(op.type),
+          transaction: op.amount,
+          document_number_principal: databaseItem.documentNumber,
+          document_number_admin: databaseItem.adminDocumentNumber
+        });
+      }
+    });
+    _walletSalesTreat[month] = { operations: _operations };
+  });
+  return _walletSalesTreat;
+};
+
+// irpf_report/compose/cdbs.js
+var import_lodash9 = __toESM(require("lodash"), 1);
+var { map: map9 } = import_lodash9.default;
+var irpfComposeBonifications = (walletTransactions, dataBase) => {
+  const _transactionsTreat = {};
+  const dataBaseMap = indexDataBase(dataBase);
+  map9(walletTransactions, (ts) => {
+    if (ts.movimentation === OPERATIONS.BONIFICACAO) {
+      const databaseItem = dataBaseMap.get(ts.ticker);
+      if (!databaseItem) {
+        return _transactionsTreat;
+      }
+      if (CLASS_EXTERNAL_LIST.includes(ts.type)) {
+        if (ts.ticker in _transactionsTreat) {
+          const _amount = _transactionsTreat[ts.ticker].amount + ts.amount * (ts.ptax || 1);
+          _transactionsTreat[ts.ticker] = {
+            ..._transactionsTreat[ts.ticker],
+            amount: _amount
+          };
+        } else {
+          _transactionsTreat[ts.ticker] = {
+            name: ts.name,
+            amount: ts.amount * (ts.ptax || 1),
+            cnpj: databaseItem.documentNumber ? databaseItem.documentNumber : databaseItem.adminDocumentNumber
+          };
+        }
+      } else {
+        if (ts.ticker in _transactionsTreat) {
+          const _amount = _transactionsTreat[ts.ticker].amount + ts.amount;
+          _transactionsTreat[ts.ticker] = {
+            ..._transactionsTreat[ts.ticker],
+            amount: _amount
+          };
+        } else {
+          _transactionsTreat[ts.ticker] = {
+            name: ts.name,
+            amount: ts.amount,
+            cnpj: databaseItem.documentNumber ? databaseItem.documentNumber : databaseItem.adminDocumentNumber
+          };
+        }
+      }
+    }
+  });
+  return _transactionsTreat;
+};
+var irpfComposeCdbs = (cdbs) => {
+  try {
+    const tickers = {};
+    map9(cdbs, (pvts, tckr) => {
+      pvts.forEach((pvt) => {
+        if (!(tckr in tickers)) {
+          tickers[tckr] = {
+            rendiments: [],
+            amountRendiment: 0,
+            name: pvt.emissor,
+            document_number_principal: (pvt == null ? void 0 : pvt.documentNumber) || "n\xE3o informado",
+            document_number_admin: (pvt == null ? void 0 : pvt.documentNumber) || "n\xE3o informado"
+          };
+        }
+        tickers[tckr].rendiments.push(pvt.jurosTitle);
+        tickers[tckr].amountRendiment += pvt.jurosTitle;
+      });
+    });
+    return { ...tickers };
+  } catch (error) {
+    return error;
+  }
+};
+var irpfComposeTds = (tds, dataBase, userData) => {
+  try {
+    const tickers = {};
+    const dataBaseMap = indexDataBase(dataBase);
+    map9(tds, (pvts, tckr) => {
+      pvts.forEach((pvt) => {
+        var _a, _b, _c, _d;
+        const databaseItem = dataBaseMap.get(tckr);
+        if (!databaseItem) {
+          return tickers;
+        }
+        if (pvt.amountProfitSales <= 0) {
+          return tickers;
+        }
+        if (!(tckr in tickers)) {
+          tickers[tckr] = {
+            rendiments: [],
+            amountRendiment: 0,
+            name: pvt.name,
+            document_number_principal: ((_b = (_a = userData[0]) == null ? void 0 : _a.settings) == null ? void 0 : _b.exchangeDocumentNumber) || "N\xE3o informado",
+            document_number_admin: ((_d = (_c = userData[0]) == null ? void 0 : _c.settings) == null ? void 0 : _d.exchangeDocumentNumber) || "N\xE3o informado"
+          };
+        }
+        const sumRendiments = pvt.amountProfitSales + (pvt == null ? void 0 : pvt.taxes) || 0 + (pvt == null ? void 0 : pvt.irrf) || 0 + (pvt == null ? void 0 : pvt.emolumentos) || 0;
+        tickers[tckr].rendiments.push(sumRendiments);
+        tickers[tckr].amountRendiment += sumRendiments;
+      });
+    });
+    return { ...tickers };
+  } catch (error) {
+    return error;
+  }
+};
+
+// irpf_report/compose/format.js
+function irpfCheckNode(key, node = {}, defu = {}) {
+  try {
+    if (key in node) {
+      return node[key];
+    }
+    return defu;
+  } catch (error) {
+    console.error("error", error);
+  }
+}
+function irpfFormatReportJSON(_reportJSON) {
+  if (!Object.keys(_reportJSON.sells).length) {
+    delete _reportJSON.sells;
+  }
+  if (!Object.keys(_reportJSON.rentals).length) {
+    delete _reportJSON.rentals;
+  }
+  if (!Object.keys(_reportJSON.reembolso).length) {
+    delete _reportJSON.reembolso;
+  }
+  if (!Object.keys(_reportJSON.bonifications).length) {
+    delete _reportJSON.bonifications;
+  }
+  if (!Object.keys(_reportJSON.bonificationsWithFractions).length) {
+    delete _reportJSON.bonificationsWithFractions;
+  }
+  return _reportJSON;
+}
+
+// irpf_report/index.js
+var { map: map10, groupBy: groupBy4 } = import_lodash10.default;
+function generateIRPF({
+  year: yearChosen = 2022,
+  name: nameChosen = "",
+  documentNumber: documentNumberChosen = "",
+  data = {}
+} = {}) {
+  const { value: reportData } = validateReportJSON(data);
   const operationsFull = {};
   let itensWalletFiltered = [];
   let provents = {};
@@ -2211,23 +3169,23 @@ function generateIRPF(yearChosen = 2022, nameChosen = "", documentNumberChosen =
   let bonificationsWithFractions = {};
   let rentals = {};
   let reembolso = {};
-  itensWalletFiltered = data == null ? void 0 : data.itensWalletFiltered;
-  provents = composeProvents(data == null ? void 0 : data.provents);
-  const rendimentsTD = composeRendimentsTds((data == null ? void 0 : data.tds) || {});
+  itensWalletFiltered = reportData == null ? void 0 : reportData.itensWalletFiltered;
+  provents = composeProvents(reportData == null ? void 0 : reportData.provents);
+  const rendimentsTD = composeRendimentsTds((reportData == null ? void 0 : reportData.tds) || {});
   const rendimentsCDB = composeRendimentsCdbs(
-    (data == null ? void 0 : data.cdbs) || {},
+    (reportData == null ? void 0 : reportData.cdbs) || {},
     rendimentsTD.rendiments
   );
-  bonifications = (data == null ? void 0 : data.bonifications) || {};
-  bonificationsWithFractions = (data == null ? void 0 : data.bonificationsWithFractions) || {};
-  rentals = (data == null ? void 0 : data.rentals) || {};
-  reembolso = (data == null ? void 0 : data.reembolso) || {};
-  map5(
-    data.sells,
-    (year2, indexYear) => map5(year2, (month, indexMonth) => {
-      const filterOperations = groupBy2(month.operations, (x) => x.operation);
-      map5(filterOperations, (ops) => {
-        map5(ops, (op) => {
+  bonifications = (reportData == null ? void 0 : reportData.bonifications) || {};
+  bonificationsWithFractions = (reportData == null ? void 0 : reportData.bonificationsWithFractions) || {};
+  rentals = (reportData == null ? void 0 : reportData.rentals) || {};
+  reembolso = (reportData == null ? void 0 : reportData.reembolso) || {};
+  map10(
+    reportData.sells,
+    (year2, indexYear) => map10(year2, (month, indexMonth) => {
+      const filterOperations = groupBy4(month.operations, (x) => x.operation);
+      map10(filterOperations, (ops) => {
+        map10(ops, (op) => {
           composeOperations(
             operationsFull,
             indexMonth,
@@ -2265,8 +3223,22 @@ function generateIRPF(yearChosen = 2022, nameChosen = "", documentNumberChosen =
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  calculateProfit,
+  composeAttrWithExternal,
   generateIRPF,
   getCodesCDB,
+  getRenderType,
+  irpfCheckNode,
+  irpfComposeBonifications,
+  irpfComposeCdbs,
+  irpfComposeDescription,
+  irpfComposeItemsCDBToYear,
+  irpfComposeItemsToYear,
+  irpfComposeProvents,
+  irpfComposeSells,
+  irpfComposeTds,
+  irpfFormatReportJSON,
+  isMany,
   sanitizeDescriptionBens
 });
 /**
