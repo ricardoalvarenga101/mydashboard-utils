@@ -1,6 +1,6 @@
 {
   "name": "mydashboard-utils",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Biblioteca de utilidades e constantes myDashboard",
   "type": "module",
   "main": "dist/index.cjs",
@@ -21,6 +21,10 @@
     "./wallet": {
       "import": "./dist/wallet.mjs",
       "require": "./dist/wallet.cjs"
+    },
+    "./irpf_report": {
+      "import": "./dist/irpf_report.mjs",
+      "require": "./dist/irpf_report.cjs"
     },
     "./*": {
       "import": "./dist/*.mjs",

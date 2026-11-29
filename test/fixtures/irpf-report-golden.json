@@ -1,0 +1,4778 @@
+{
+  "ricardo2025": {
+    "content": [
+      {
+        "stack": [
+          {
+            "image": "ricardoinvesting",
+            "width": 150,
+            "height": 120
+          },
+          {
+            "text": "myDashboard",
+            "link": "https://mydashboard.com.br/",
+            "color": "#815ae8"
+          },
+          {
+            "text": "Relatório auxiliar para declaração de imposto de renda"
+          },
+          {
+            "text": "Ano calendário: 2025",
+            "style": "subheader"
+          }
+        ],
+        "style": "header"
+      },
+      {
+        "text": [
+          "RICARDO\n",
+          "CPF: 01504299671"
+        ],
+        "style": {
+          "alignment": "right"
+        },
+        "pageBreak": "after"
+      },
+      {
+        "text": "Escopo do relatório\n\n",
+        "style": "title"
+      },
+      {
+        "text": "O relatório auxiliar para Declaração de Imposto de Renda gerado pela nossa plataforma, tem por objetivo facilitar o preenchimento da declaração anual que todo investidor deve entregar para a Receita Federal do Brasil. O escopo que é atendido por esse relatório irá lhe auxiliar a preencher os seguintes dados em sua declaração:\n\n"
+      },
+      {
+        "ul": [
+          "Bens e direitos (Posição acionária em 31/12/2025)",
+          "Rendimentos isentos e não tributáveis (Vendas abaixo de R$20.000,00, ativos isentos e dividendos)",
+          "Rendimentos sujeitos a tributação exclusiva (Proventos tributados como JCP)",
+          "Renda variável (Operações comuns / Day-Trade / Fundos Imobiliários)",
+          "Bonificações",
+          {
+            "text": "Não contempla ganho de capital em vendas de criptoativos acima de R$35.000,00",
+            "color": "red"
+          }
+        ]
+      },
+      {
+        "text": "\n\nIsenção de responsabilidade\n\n",
+        "style": "title"
+      },
+      {
+        "text": [
+          "Toda a informação contida no relatório foi gerada com base nos dados informados pelo utilizador da planilha, ficando sob responsabilidade do investidor a conferência dos dados cadastrados e o preenchimento da declaração de imposto de renda.",
+          " Este relatório",
+          {
+            "text": " não será sua única fonte",
+            "style": {
+              "bold": true
+            }
+          },
+          " de consulta para preencher sua declaração, procure também os informes fornecidos por outras instituições que geraram renda ou rendimentos durante o ano de 2025.\n\nExemplo de outras informações que deverá procurar para sua declaração:\n"
+        ]
+      },
+      {
+        "ul": [
+          "Informe do banco onde possui conta corrente/poupança para informação de saldos e rendimentos",
+          "Informe de seu empregador para declaração de remuneração anual e impostos retidos",
+          "Rendimentos provenientes de aluguéis, permutas etc"
+        ],
+        "pageBreak": "after"
+      },
+      {
+        "text": "Instalação do programa\n\n",
+        "style": "title"
+      },
+      {
+        "text": [
+          "O primeiro passo para a declaração do IRPF 2026 pelo leitor é realizar o download do programa disponibilizado através do site da Receita Federal do Brasil.\n",
+          "Repare que o IRPF de 2026 é referente ao fechamento de 2025 e a receita costuma disponibilizar o aplicativo para download próximo do final de fevereiro.",
+          "\nPode encontrar o link de instalação no site da Receita Federal ",
+          {
+            "text": "[BAIXAR AQUI]",
+            "link": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf",
+            "color": "#815ae8"
+          },
+          "\n A instalação do programa é rápida e fácil, ao abrir o instalador, serão dados todos os passos para que o programa seja instalado adequadamente na sua máquina. Após abrir o programa, o investidor deverá:\n\n"
+        ]
+      },
+      {
+        "ol": [
+          "Importar a declaração realizada no ano de 2026 (competência 2025), caso tenha declarado no ano anterior;\n",
+          "Criar uma nova Declaração, caso seja a primeira vez declarando o imposto de renda\n\n"
+        ]
+      },
+      {
+        "image": "print1",
+        "width": 505,
+        "pageBreak": "after"
+      },
+      {
+        "text": "Bens e direitos (Ativos sob sua custódia)\n\n",
+        "style": "title"
+      },
+      {
+        "text": [
+          "A obrigatoriedade das Ações em Bens e Direitos existe caso tenha terminado o ano de 2025 com algum ativo em sua custódia. Na declaração ",
+          {
+            "text": "é necessário informar todas as posições",
+            "style": {
+              "bold": true
+            }
+          },
+          " em ações, opções, FII e ETF referentes ao dia 31/12/2025 na opção “Bens e Direitos”.\n\n"
+        ]
+      },
+      {
+        "columns": [
+          {
+            "text": "Local da declaração Bens e Direitos\"\n"
+          },
+          {
+            "text": "Exemplo de preenchimento"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "image": "print2",
+            "width": 255
+          },
+          {
+            "image": "print3",
+            "width": 255
+          }
+        ]
+      },
+      {
+        "text": [
+          {
+            "text": "\n\nPara cada linha da tabela abaixo efetue um lançamento através do botão"
+          },
+          {
+            "text": " Novo",
+            "style": {
+              "bold": true
+            }
+          },
+          " preencha os dados da tabela e confirme em ",
+          {
+            "text": "'OK'\n\n",
+            "style": {
+              "bold": true
+            }
+          },
+          "Abaixo incluímos também o custo de seus ativos em 2024 de acordo com os lançamentos inseridos em mydashboard. Caso seus lançamentos de 2024 não estejam na planilha substitua os valores da coluna de 31/12/2024 pelos valores que incluiu na declaração anterior.\n\n"
+        ],
+        "pageBreak": "after"
+      },
+      {
+        "text": "Será necessário informar na seção de bens e direitos o grupo de bens, abaixo listamos o grupo e também o código que irá declarar seus ativos.\n",
+        "style": {
+          "bold": true
+        }
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            "auto",
+            "auto",
+            "auto",
+            100,
+            160,
+            60,
+            60
+          ],
+          "body": [
+            [
+              {
+                "text": "Grupo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Cód.",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Local.",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "CNPJ",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Discriminação",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Situação 31/12/2024",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Situação 31/12/2025",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "00.000.000/0001-91",
+              {
+                "text": "(BBAS3) - 215 AÇÕES DE BANCO DO BRASIL S.A., CNPJ: 00.000.000/0001-91, CÓDIGO DE NEGOCIAÇÃO: BBAS3. PREÇO MÉDIO DE R$ 23,00 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 4.944,95 ",
+                "style": "description"
+              },
+              "R$ 1.893,23",
+              "R$ 4.944,95"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "28.127.603/0001-78",
+              {
+                "text": "(BEES3) - 100 AÇÕES DE BANCO BANESTES, CNPJ: 28.127.603/0001-78, CÓDIGO DE NEGOCIAÇÃO: BEES3. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 770,23",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "17.155.730/0001-64",
+              {
+                "text": "(CMIG4) - 131 AÇÕES DE COMPANHIA ENERGÉTICA DE MINAS GERAIS - CEMIG, CNPJ: 17.155.730/0001-64, CÓDIGO DE NEGOCIAÇÃO: CMIG4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 1.302,99",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "17.281.106/0001-03",
+              {
+                "text": "(CSMG3) - 17 AÇÕES DE COMPANHIA DE SANEAMENTO DE MINAS GERAIS, CNPJ: 17.281.106/0001-03, CÓDIGO DE NEGOCIAÇÃO: CSMG3. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 313,42",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "22.543.331/0001-00",
+              {
+                "text": "(CXSE3) - 20 AÇÕES DE CAIXA SEGURIDADE PARTICIPAÇÕES S.A., CNPJ: 22.543.331/0001-00, CÓDIGO DE NEGOCIAÇÃO: CXSE3. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 223,46",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "33.611.500/0001-19",
+              {
+                "text": "(GGBR4) - 106 AÇÕES DE GERDAU S.A., CNPJ: 33.611.500/0001-19, CÓDIGO DE NEGOCIAÇÃO: GGBR4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.072,24",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "89.637.490/0001-45",
+              {
+                "text": "(KLBN4) - 165 AÇÕES DE KLABIN S.A., CNPJ: 89.637.490/0001-45, CÓDIGO DE NEGOCIAÇÃO: KLBN4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 620,20",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "33.000.167/0001-01",
+              {
+                "text": "(PETR4) - 30 AÇÕES DE PETRÓLEO BRASILEIRO S.A. - PETROBRAS, CNPJ: 33.000.167/0001-01, CÓDIGO DE NEGOCIAÇÃO: PETR4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$0,00",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "249 - Estados Unidos",
+              null,
+              {
+                "text": "(PLD) - 4.76575 AÇÕES DE PROLOGIS INC., CÓDIGO DE NEGOCIAÇÃO: PLD. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.757,38",
+              "R$0,00"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "92.791.243/0001-03",
+              {
+                "text": "(RANI3) - 405 AÇÕES DE IRANI PAPEL E EMBALAGEM S.A., CNPJ: 92.791.243/0001-03, CÓDIGO DE NEGOCIAÇÃO: RANI3. PREÇO MÉDIO DE R$ 8,63 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 3.495,85 ",
+                "style": "description"
+              },
+              "R$ 4.410,33",
+              "R$ 3.495,85"
+            ],
+            [
+              "03",
+              "01",
+              "105 - Brasil",
+              "07.859.971/0001-30",
+              {
+                "text": "(TAEE11) - 65 AÇÕES DE TAESA, CNPJ: 07.859.971/0001-30, CÓDIGO DE NEGOCIAÇÃO: TAEE11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.255,05",
+              "R$0,00"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "74.014.747/0001-35",
+              {
+                "text": "APLICAÇÃO EM TESOURO PREFIXADO 2025 NO CNPJ: 74.014.747/0001-35 TOTALIZANDO 0,910000 UNIDADE, COM CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 709,95",
+              "R$0,00"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "74.014.747/0001-35",
+              {
+                "text": "APLICAÇÃO EM TESOURO PREFIXADO 2026 NO CNPJ: 74.014.747/0001-35 TOTALIZANDO 2,010000 UNIDADES, COM CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 1.541,72",
+              "R$0,00"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "74.014.747/0001-35",
+              {
+                "text": "APLICAÇÃO EM TESOURO PREFIXADO 2027 NO CNPJ: 74.014.747/0001-35 TOTALIZANDO 2,713000 UNIDADES, COM CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.087,88",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "99",
+              "105 - Brasil",
+              "38.065.012/0001-77",
+              {
+                "text": "(CPTI11) - 24 COTAS DE CAPITANIA INFRA FIC FI INFRA RF CP, CNPJ: 38.065.012/0001-77, CÓDIGO DE NEGOCIAÇÃO: CPTI11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.366,90",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "59.281.253/0001-23",
+              {
+                "text": "(CPTS11) - 280 COTAS DE CAPITANIA SECURITIES II FUNDO INVESTIMENTO IMOBILIARIO FII, CNPJ: 59.281.253/0001-23, CÓDIGO DE NEGOCIAÇÃO: CPTS11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.243,08",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "02",
+              "105 - Brasil",
+              "13.486.793/0001-42",
+              {
+                "text": "(FGAA11) - 260 COTAS DE FG/AGRO FUNDO DE INVESTIMENTO NAS CADEIAS PRODUTIVAS AGROINDUSTRIAIS - FIAGRO-IMOBILIARIO, CNPJ: 13.486.793/0001-42, CÓDIGO DE NEGOCIAÇÃO: FGAA11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.459,46",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "62.232.889/0001-90",
+              {
+                "text": "(GARE11) - 210 COTAS DE GUARDIAN LOGISTICA FUNDO DE INVESTIMENTO IMOBILIARIO, CNPJ: 62.232.889/0001-90, CÓDIGO DE NEGOCIAÇÃO: GARE11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 1.863,07",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "61.809.182/0001-30",
+              {
+                "text": "(HGLG11) - 23 COTAS DE CSHG LOGISTICA - FUNDO DE INVESTIMENTO IMOBILIARIO, CNPJ: 61.809.182/0001-30, CÓDIGO DE NEGOCIAÇÃO: HGLG11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 3.585,06",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "09",
+              "249 - Estados Unidos",
+              null,
+              {
+                "text": "(JEPI) - 7.22171 AÇÕES DE JPMORGAN EQUITY PREMIUM INCOME ETF - JEPI, CÓDIGO DE NEGOCIAÇÃO: JEPI. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.043,00",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "13.486.793/0001-42",
+              {
+                "text": "(KISU11) - 264 COTAS DE KILIMA FUNDO DE INVESTIMENTO EM COTAS DE FUNDOS IMOBILIARIOS SUNO 30, CNPJ: 13.486.793/0001-42, CÓDIGO DE NEGOCIAÇÃO: KISU11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.102,80",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "62.418.140/0001-31",
+              {
+                "text": "(KNCR11) - 2 COTAS DE KINEA RENDIMENTOS IMOBILIÁRIOS FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII, CNPJ: 62.418.140/0001-31, CÓDIGO DE NEGOCIAÇÃO: KNCR11. PREÇO MÉDIO DE R$ 104,68 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 209,36 ",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 209,36"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "59.281.253/0001-23",
+              {
+                "text": "(MXRF11) - 551 COTAS DE MAXI RENDA FUNDO DE INVESTIMENTO IMOBILIARO - FII, CNPJ: 59.281.253/0001-23, CÓDIGO DE NEGOCIAÇÃO: MXRF11. PREÇO MÉDIO DE R$ 9,74 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 5.366,49 ",
+                "style": "description"
+              },
+              "R$ 2.631,60",
+              "R$ 5.366,49"
+            ],
+            [
+              "07",
+              "02",
+              "105 - Brasil",
+              "45.246.410/0001-55",
+              {
+                "text": "(RZAG11) - 218 COTAS DE FUNDO DE INVESTIMENTO NAS CADEIAS PRODUTIVAS AGROINDUSTRIAIS RIZA AGRO - FIAGRO - IMOBILIARIO, CNPJ: 45.246.410/0001-55, CÓDIGO DE NEGOCIAÇÃO: RZAG11. PREÇO MÉDIO DE R$ 9,05 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 1.972,30 ",
+                "style": "description"
+              },
+              "R$ 2.162,34",
+              "R$ 1.972,30"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "45.246.410/0001-55",
+              {
+                "text": "(RZTR11) - 20 COTAS DE FUNDO DE INVESTIMENTO IMOBILIARIO RIZA TERRAX, CNPJ: 45.246.410/0001-55, CÓDIGO DE NEGOCIAÇÃO: RZTR11. PREÇO MÉDIO DE R$ 88,35 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 1.767,04 ",
+                "style": "description"
+              },
+              "R$ 2.559,45",
+              "R$ 1.767,04"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "62.318.407/0001-19",
+              {
+                "text": "(SARE11) - 500 COTAS DE SANTANDER RENDA DE ALUGUEIS FUNDO INVESTIMENTO IMOBILIARIOS, CNPJ: 62.318.407/0001-19, CÓDIGO DE NEGOCIAÇÃO: SARE11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.634,17",
+              "R$0,00"
+            ],
+            [
+              "07",
+              "09",
+              "249 - Estados Unidos",
+              null,
+              {
+                "text": "(SCHD) - 6.70470353 AÇÕES DE SCHWAB US DIVIDEND EQUITY, CÓDIGO DE NEGOCIAÇÃO: SCHD. PREÇO MÉDIO DE $27.35 E CUSTO TOTAL DE AQUISIÇÃO DE $183.37 - (CÂMBIO DE R$ 5,63) ",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 1.032,18"
+            ],
+            [
+              "07",
+              "03",
+              "105 - Brasil",
+              "62.232.889/0001-90",
+              {
+                "text": "(VGHF11) - 250 COTAS DE VALORA HEDGE FUND FUNDO DE INVESTIMENTO IMOBILIARIO - FII, CNPJ: 62.232.889/0001-90, CÓDIGO DE NEGOCIAÇÃO: VGHF11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 2.278,06",
+              "R$0,00"
+            ],
+            [
+              "08",
+              "99",
+              "105 - Brasil",
+              null,
+              {
+                "text": "(BTC) - 0.00040050999999999997 UNIDADE DE BITCOIN, CÓDIGO DE NEGOCIAÇÃO: BTC. PREÇO MÉDIO DE R$ 499.334,29 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 199,99 ",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 199,99"
+            ],
+            [
+              "08",
+              "99",
+              "105 - Brasil",
+              null,
+              {
+                "text": "(DOGE) - 336.99142062 UNIDADES DE DOGE COIN, CÓDIGO DE NEGOCIAÇÃO: DOGE. PREÇO MÉDIO DE R$ 1,23 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 414,37 ",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 414,37"
+            ],
+            [
+              "08",
+              "99",
+              "105 - Brasil",
+              null,
+              {
+                "text": "(ETH) - 0.02730016 UNIDADE DE ETHEREUM, CÓDIGO DE NEGOCIAÇÃO: ETH. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+                "style": "description"
+              },
+              "R$ 451,27",
+              "R$0,00"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 101,39",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 101,39"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 50,51",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 50,51"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 155,48",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 155,48"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 503,00",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 503,00"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 251,20",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 251,20"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 301,08",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 301,08"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 250,75",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 250,75"
+            ],
+            [
+              "04",
+              "02",
+              "105 - Brasil",
+              "18.236.120/0001-58",
+              {
+                "text": "APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 50,12",
+                "style": "description"
+              },
+              "R$ 0,00",
+              "R$ 50,12"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Rendimentos isentos e não tributáveis (Vendas abaixo de 20mil, ativos isentos e dividendos)\n\n",
+        "style": "title",
+        "pageBreak": "before"
+      },
+      {
+        "text": [
+          {
+            "text": "Esta seção irá lhe demonstrar quais rendimentos teve durante e o ano e foram "
+          },
+          {
+            "text": "isentos de imposto de renda",
+            "style": {
+              "text-transform": "underline"
+            }
+          },
+          {
+            "text": ", seja por benefício fiscal ou limite de isenção.\n\n"
+          }
+        ]
+      },
+      {
+        "text": "Itens contemplados no relatório:\n",
+        "ul": [
+          "Vendas mensais de ações abaixo de 20 mil reais (Brasil)",
+          "Dividendos de ações",
+          "Rendimentos de (FII, FIAGRO e FI-INFRA)",
+          "Reembolso (dividendos recebidos com ativos alugados - doador)",
+          "Vendas de ativos com benefício fiscal\n\n"
+        ]
+      },
+      {
+        "text": "Local e exemplo de preenchimento:\n",
+        "style": "subheader"
+      },
+      {
+        "image": "print4",
+        "width": 505
+      },
+      {
+        "pageBreak": "before",
+        "text": [
+          "Para cada linha da tabela abaixo efetue um lançamento através do botão ",
+          {
+            "text": "'Novo'",
+            "style": "negrito"
+          },
+          ", preencha os dados da tabela e confirme em ",
+          {
+            "text": "'OK'\n\n",
+            "style": "negrito"
+          }
+        ]
+      },
+      {},
+      {
+        "text": "Reembolso (Proventos de ativos alugados - Doador)",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            30,
+            "*",
+            200,
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "CNPJ",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Nome da fonte pagadora",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Descrição",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "99",
+              "09.346.601/0001-25",
+              "B3 S.A. – BRASIL, BOLSA, BALCÃO",
+              "Reembolso de proventos",
+              "R$ 38,37"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Dividendos",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            30,
+            "*",
+            200,
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "CNPJ",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Nome da fonte pagadora",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "09",
+              "00.000.000/0001-91",
+              "Banco do Brasil S.A.",
+              "R$ 10,88"
+            ],
+            [
+              "09",
+              "17.155.730/0001-64",
+              "Companhia Energética de Minas Gerais - CEMIG",
+              "R$ 43,48"
+            ],
+            [
+              "09",
+              "17.281.106/0001-03",
+              "Companhia de Saneamento de Minas Gerais",
+              "R$ 3,61"
+            ],
+            [
+              "09",
+              "22.543.331/0001-00",
+              "Caixa Seguridade Participações S.A.",
+              "R$ 6,20"
+            ],
+            [
+              "09",
+              "33.611.500/0001-19",
+              "Gerdau S.A.",
+              "R$ 23,92"
+            ],
+            [
+              "09",
+              "89.637.490/0001-45",
+              "Klabin S.A.",
+              "R$ 1,46"
+            ],
+            [
+              "09",
+              "33.000.167/0001-01",
+              "Petróleo Brasileiro S.A. - Petrobras",
+              "R$ 38,24"
+            ],
+            [
+              "09",
+              "92.791.243/0001-03",
+              "Irani Papel e Embalagem S.A.",
+              "R$ 381,30"
+            ]
+          ]
+        },
+        "pageBreak": "after"
+      },
+      {
+        "text": "Rendimentos de (FII, FIAGRO e FI-INFRA)",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            20,
+            "*",
+            100,
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "CNPJ",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Nome da fonte pagadora",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Descrição",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "99",
+              "38.065.012/0001-77",
+              "Capitania Infra Fic Fi Infra Rf Cp",
+              "Rendimentos de CPTI11 - (Administradora: 38.065.012/0001-77)",
+              "R$ 273,00"
+            ],
+            [
+              "99",
+              "18.979.895/0001-13",
+              "Capitania Securities II Fundo Investimento Imobiliario FII",
+              "Rendimentos de CPTS11 - (Administradora: 18.979.895/0001-13)",
+              "R$ 118,09"
+            ],
+            [
+              "99",
+              "42.405.905/0001-91",
+              "FG/Agro Fundo De Investimento Nas Cadeias Produtivas Agroindustriais - Fiagro-Imobiliario",
+              "Rendimentos de FGAA11 - (Administradora: 42.405.905/0001-91)",
+              "R$ 152,35"
+            ],
+            [
+              "99",
+              "37.295.919/0001-60",
+              "Guardian Logistica Fundo De Investimento Imobiliario",
+              "Rendimentos de GARE11 - (Administradora: 37.295.919/0001-60)",
+              "R$ 76,42"
+            ],
+            [
+              "99",
+              "11.728.688/0001-47",
+              "Cshg Logistica - Fundo De Investimento Imobiliario",
+              "Rendimentos de HGLG11 - (Administradora: 11.728.688/0001-47)",
+              "R$ 202,40"
+            ],
+            [
+              "99",
+              "36.669.660/0001-07",
+              "Kilima Fundo De Investimento Em Cotas De Fundos Imobiliarios Suno 30",
+              "Rendimentos de KISU11 - (Administradora: 36.669.660/0001-07)",
+              "R$ 93,84"
+            ],
+            [
+              "99",
+              "16.706.958/0001-32",
+              "Kinea Rendimentos Imobiliários Fundo de Investimento Imobiliário - FII",
+              "Rendimentos de KNCR11 - (Administradora: 16.706.958/0001-32)",
+              "R$ 2,66"
+            ],
+            [
+              "99",
+              "97.521.225/0001-25",
+              "Maxi Renda Fundo De Investimento Imobiliaro - FII",
+              "Rendimentos de MXRF11 - (Administradora: 97.521.225/0001-25)",
+              "R$ 446,60"
+            ],
+            [
+              "99",
+              "40.413.979/0001-44",
+              "Fundo De Investimento Nas Cadeias Produtivas Agroindustriais Riza Agro - Fiagro - Imobiliario",
+              "Rendimentos de RZAG11 - (Administradora: 40.413.979/0001-44)",
+              "R$ 346,65"
+            ],
+            [
+              "99",
+              "36.501.128/0001-86",
+              "Fundo De Investimento Imobiliario Riza Terrax",
+              "Rendimentos de RZTR11 - (Administradora: 36.501.128/0001-86)",
+              "R$ 325,85"
+            ],
+            [
+              "99",
+              "32.903.702/0001-71",
+              "Santander Renda De Alugueis Fundo Investimento Imobiliarios",
+              "Rendimentos de SARE11 - (Administradora: 32.903.702/0001-71)",
+              "R$ 47,50"
+            ],
+            [
+              "99",
+              "36.771.692/0001-19",
+              "Valora Hedge Fund Fundo De Investimento Imobiliario - Fii",
+              "Rendimentos de VGHF11 - (Administradora: 36.771.692/0001-19)",
+              "R$ 113,85"
+            ],
+            [
+              "99",
+              "38.065.012/0001-77",
+              "Capitania Infra Fic Fi Infra Rf Cp",
+              "Ganho de capital na venda de CPTI11 - (Administradora: 38.065.012/0001-77)",
+              "-R$ 395,73"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "\n\nVendas abaixo de R$20.000,00 no mês",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            30,
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "20",
+              "-R$ 667,70"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "\n\nVendas em criptoativos abaixo de R$35.000,00 no mês",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            30,
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "05",
+              "R$ 317,94"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "Rendimentos sujeitos a tributação exclusiva (Proventos tributados como JCP)",
+        "style": "title",
+        "pageBreak": "before"
+      },
+      {
+        "text": [
+          "\n\nEsta seção irá lhe demonstrar quais ",
+          {
+            "text": "rendimentos tiveram tributação",
+            "style": "negrito"
+          },
+          " retida na fonte durante o ano, não será necessário pagar imposto adicional sobre eles, mas precisará declará-los na seção de mesmo nome."
+        ]
+      },
+      {
+        "text": "\nItens contemplados no relatório:",
+        "ul": [
+          "Juros sobre capital",
+          "Outros proventos tributados"
+        ]
+      },
+      {
+        "text": "\nLocal e exemplo de preenchimento:\n",
+        "style": "subheader"
+      },
+      {
+        "image": "print5",
+        "width": 505
+      },
+      {
+        "text": [
+          "\n\nPara cada linha da tabela abaixo efetue um lançamento através do botão ",
+          {
+            "text": "'Novo'",
+            "style": "negrito"
+          },
+          ", preencha os dados da tabela e confirme em ",
+          {
+            "text": "'OK'",
+            "style": "negrito"
+          }
+        ]
+      },
+      {
+        "text": "\nJCP (juros sobre capital próprio - valor líquido)",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            30,
+            "*",
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "CNPJ",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Nome da fonte pagadora",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "10",
+              "00.000.000/0001-91",
+              "Banco do Brasil S.A.",
+              "R$ 74,18"
+            ],
+            [
+              "10",
+              "28.127.603/0001-78",
+              "BANCO BANESTES",
+              "R$ 10,05"
+            ],
+            [
+              "10",
+              "17.155.730/0001-64",
+              "Companhia Energética de Minas Gerais - CEMIG",
+              "R$ 31,77"
+            ],
+            [
+              "10",
+              "17.281.106/0001-03",
+              "Companhia de Saneamento de Minas Gerais",
+              "R$ 22,38"
+            ],
+            [
+              "10",
+              "89.637.490/0001-45",
+              "Klabin S.A.",
+              "R$ 4,92"
+            ],
+            [
+              "10",
+              "33.000.167/0001-01",
+              "Petróleo Brasileiro S.A. - Petrobras",
+              "R$ 63,35"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "\n\nRendimentos sobre JCP",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            30,
+            "*",
+            "*",
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "CNPJ",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Nome da fonte pagadora",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Descrição",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "06",
+              "00.000.000/0001-91",
+              "Banco do Brasil S.A.",
+              "Rendimentos tributados sobre juros recebidos de (Banco do Brasil S.A.)",
+              "R$ 0,81"
+            ],
+            [
+              "06",
+              "22.543.331/0001-00",
+              "Caixa Seguridade Participações S.A.",
+              "Rendimentos tributados sobre juros recebidos de (Caixa Seguridade Participações S.A.)",
+              "R$ 0,03"
+            ]
+          ]
+        }
+      },
+      {
+        "text": "\n\nRendimentos sobre resgate renda fixa CDB/LCs/RDB/OUTROS",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            30,
+            "*",
+            "*",
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Tipo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "CNPJ",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Nome da fonte pagadora",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Descrição",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "06",
+              "18.236.120/0001-58",
+              "Mydashboard-Nubank",
+              "Rendimentos tributados sobre juros recebidos de (Mydashboard-Nubank)",
+              "R$ 23,79"
+            ],
+            [
+              "06",
+              "74.014.747/0001-35",
+              "TESOURO PREFIXADO 2025",
+              "Rendimentos tributados sobre juros recebidos de (TESOURO PREFIXADO 2025)",
+              "R$ 169,19"
+            ],
+            [
+              "06",
+              "74.014.747/0001-35",
+              "TESOURO PREFIXADO 2026",
+              "Rendimentos tributados sobre juros recebidos de (TESOURO PREFIXADO 2026)",
+              "R$ 250,56"
+            ],
+            [
+              "06",
+              "74.014.747/0001-35",
+              "TESOURO PREFIXADO 2027",
+              "Rendimentos tributados sobre juros recebidos de (TESOURO PREFIXADO 2027)",
+              "R$ 134,95"
+            ],
+            [
+              "06",
+              "74.014.747/0001-35",
+              "TESOURO PREFIXADO 2028",
+              "Rendimentos tributados sobre juros recebidos de (TESOURO PREFIXADO 2028)",
+              "R$ 11,60"
+            ]
+          ]
+        }
+      },
+      {},
+      {
+        "text": "Renda variável (Vendas de ativos no Brasil com DARF ou no prejuízo)",
+        "style": "title",
+        "pageBreak": "before"
+      },
+      {
+        "text": "\nEsta seção irá lhe demonstrar quais resultados obteve na bolsa do brasil e como deverá declarar os lucros, prejuízos e IR já pago."
+      },
+      {
+        "text": "\nOperações Comuns / Day-Trade",
+        "style": "title"
+      },
+      {
+        "text": [
+          "\nAs operações de venda envolvendo ações, opções, futuros, ETF e BDR serão declaradas nessa seção e de forma mensal.Somente constam nessa seção suas vendas que foram",
+          {
+            "text": " tributadas",
+            "style": "negrito"
+          },
+          " fora da isenção. Para vendas isentas, faça o lançamento na seção Rendimentos Isentos conforme mencionado acima. Abaixo descrevemos todos os lançamentos que deverá fazer com base na apuração realizada na planilha de investimentos.",
+          "\n\nOperações com fundos imobiliários não entram nesta seção, caso vendeu FIIs durante o ano de 2025, iremos demonstrar na seção \"Operações Fundos Investimento Imobiliário\"\n\n",
+          {
+            "text": "\nATENÇÃO: Vendas de ações Units: independentemente do valor transacionado no mês, os ganhos auferidos podem estar sujeitos à tributação.\n",
+            "style": "negrito",
+            "color": "#e13709"
+          }
+        ]
+      },
+      {
+        "image": "print6",
+        "width": 505
+      },
+      {
+        "pageBreak": "before",
+        "text": "\n\nAbril - 2025",
+        "style": "title"
+      },
+      {
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            200,
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Resultados",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Operações Comuns",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Day-Trade",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              {
+                "text": "Mercado à Vista - Ações",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 14,73",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            200,
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Resultados",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Operações Comuns",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Day-Trade",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              {
+                "text": "RESULTADO LÍQUIDO DO MÊS",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 14,73",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "Resultado negativo até o mês anterior",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00",
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "BASE DE CÁLCULO DO IMPOSTO",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 14,73",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "Prejuízo a compensar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00",
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "Alíquota do imposto",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "15%",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "black"
+                }
+              }
+            ],
+            [
+              {
+                "text": "IMPOSTO DEVIDO",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 2,21",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": {
+                  "text": "Consolidação do mês",
+                  "colSpan": 2
+                },
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": {},
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              {
+                "text": "Total do imposto devido",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 2,21",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "IR fonte de Day-Trade no Mês",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte de Day-Trade nos meses anteriores",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte de Day-Trade a compensar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte (Lei nº 11.033/2004) no mês",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte (Lei nº 11.033/2004) nos meses anteriores",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte (Lei nº 11.033/2004) meses a compensar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "Imposto a pagar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 2,21",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "Imposto pago",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 2,21"
+            ]
+          ]
+        }
+      },
+      {
+        "pageBreak": "before",
+        "text": "\n\nJunho - 2025",
+        "style": "title"
+      },
+      {
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            200,
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Resultados",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Operações Comuns",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Day-Trade",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              {
+                "text": "Mercado à Vista - Ações",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "-R$ 655,98",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            200,
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Resultados",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Operações Comuns",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Day-Trade",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              {
+                "text": "RESULTADO LÍQUIDO DO MÊS",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "-R$ 655,98",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "Resultado negativo até o mês anterior",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00",
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "BASE DE CÁLCULO DO IMPOSTO",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "Prejuízo a compensar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 655,98",
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "Alíquota do imposto",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "15%",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "black"
+                }
+              }
+            ],
+            [
+              {
+                "text": "IMPOSTO DEVIDO",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": {
+                  "text": "Consolidação do mês",
+                  "colSpan": 2
+                },
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": {},
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              {
+                "text": "Total do imposto devido",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "IR fonte de Day-Trade no Mês",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte de Day-Trade nos meses anteriores",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte de Day-Trade a compensar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte (Lei nº 11.033/2004) no mês",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte (Lei nº 11.033/2004) nos meses anteriores",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "IR fonte (Lei nº 11.033/2004) meses a compensar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ],
+            [
+              {
+                "text": "Imposto a pagar",
+                "style": {
+                  "color": "black"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "blue",
+                  "bold": true
+                }
+              }
+            ],
+            [
+              {
+                "text": "Imposto pago",
+                "style": {
+                  "color": "black"
+                }
+              },
+              "R$ 0,00"
+            ]
+          ]
+        }
+      },
+      {
+        "pageBreak": "before",
+        "text": "Operações Fundos de Investimentos Imobiliários (FII e FIAGROS)\n\n",
+        "style": "title"
+      },
+      {
+        "text": [
+          "As operações de venda envolvendo ",
+          {
+            "text": "fundos imobiliários",
+            "style": {
+              "text-decorator": "underline",
+              "bold": true
+            }
+          },
+          " serão declaradas nessa seção e de forma mensal. Toda venda de fundo imobiliário é tributada, abaixo poderá verificar seus ganhos/prejuízos apurados de acordo com seus lançamentos.\n\n"
+        ]
+      },
+      {
+        "image": "print7",
+        "width": 505
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            30,
+            "*",
+            "*",
+            "*",
+            "*",
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Mês",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Resultado líquido do mês",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Resultado negativo até o mês anterior",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Base de cálculo do imposto",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Prejuízo a compensar",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Alíquota do imposto",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Imposto a pagar",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "Jan",
+              "R$ 0,00",
+              "R$ 225,34",
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Fev",
+              "R$ 0,00",
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Mar",
+              "R$ 0,00",
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Abr",
+              {
+                "text": "-R$ 245,29",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Mai",
+              {
+                "text": "-R$ 763,97",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 470,63",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 470,63",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Jun",
+              {
+                "text": "-R$ 65,58",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 1.234,61",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.234,61",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Jul",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Ago",
+              {
+                "text": "-R$ 98,22",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Set",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Out",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Nov",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Dez",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "pageBreak": "before",
+        "text": "Imposto Pago/Retido (IR a compensar ou retido no exterior)",
+        "style": "title"
+      },
+      {
+        "text": "\nEsta seção irá lhe demonstrar impostos já retidos no exterior para demonstração a Receita e/ou impostos retidos na fonte que podem ser compensados ao fim do ano.\n\n"
+      },
+      {
+        "image": "print8",
+        "width": 505
+      },
+      {
+        "text": "\nDados a declarar",
+        "style": "title"
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            340,
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Imposto",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Valor",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              {
+                "text": [
+                  {
+                    "text": "02.",
+                    "style": "negrito"
+                  },
+                  " Imposto pago no exterior pelo titular e pelos dependentes"
+                ]
+              },
+              "R$ 29,89"
+            ]
+          ]
+        }
+      },
+      {
+        "pageBreak": "before",
+        "text": "Dividendos recebidos no exterior",
+        "style": "title"
+      },
+      {
+        "text": [
+          "\nOs ",
+          {
+            "text": "dividendos recebidos nos Estados Unidos e/ou BDRs",
+            "style": "negrito"
+          },
+          " tem seu imposto de renda retido na fonte, mas devem ser declarados através do Programa Oficial de Declaração (IRPF), somando lucros em vendas com proventos/cupons recebidos no exterior.\n\n",
+          {
+            "text": "A Receita concentrou a emissão exclusivamente no programa de declaração, portanto será emitido um DARF único, somando ganhos no exterior e eventuais valores de IR gerados pelo próprio programa da declaração. O cálculo final dependerá de todas as informações preenchidas no programa.\n\n"
+          },
+          {
+            "text": "A partir de 2024, será necessário informar os ganhos recebidos no exterior (vendas, dividendos, cupons) diretamente na declaração, na ficha de bens e direitos, somente nos campos da seção APLICAÇÃO FINANCEIRA.\n\n",
+            "style": "negrito",
+            "color": "#e13709"
+          },
+          {
+            "text": "ATENÇÃO: A seção LUCROS E DIVIDENDOS não precisa ser preenchida, pois se refere a rendimentos de empresas offshore somente, mantenha zerada, conforme nosso informe. Nosso documento irá mostrar na tabela quais dados deverá preencher nos novos campos do exemplo abaixo: \n\n",
+            "style": "negrito",
+            "color": "#e13709"
+          }
+        ]
+      },
+      {
+        "style": "table",
+        "table": {
+          "widths": [
+            70,
+            "*",
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Ativo",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Lucro/Prejuízo em vendas + proventos recebidos (R$)",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Lucro ou Prejuízo (R$)",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Imposto pago no exterior (R$)",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "JEPI",
+              "R$ 58,98 + R$ 31,46",
+              "R$ 90,45",
+              "R$ 13,48"
+            ],
+            [
+              "SCHD",
+              "-R$ 40,16 + R$ 19,35",
+              "-R$ 20,81",
+              "R$ 8,29"
+            ],
+            [
+              "PLD",
+              "R$ 170,77 + R$ 16,70",
+              "R$ 187,47",
+              "R$ 4,44"
+            ],
+            [
+              "VOO",
+              "R$ 41,82 + R$ 7,23",
+              "R$ 49,05",
+              "R$ 3,10"
+            ],
+            [
+              "QQQM",
+              "R$ 21,15 + R$ 1,34",
+              "R$ 22,48",
+              "R$ 0,57"
+            ]
+          ]
+        }
+      },
+      {
+        "image": "print9",
+        "width": 505
+      }
+    ],
+    "pageMargin": [
+      0,
+      0
+    ],
+    "defaultStyle": {
+      "alignment": "justify"
+    },
+    "images": {
+      "ricardoinvesting": "https://i.ibb.co/vgnLH54/launchericon-512x512.png",
+      "print1": "https://i.ibb.co/HG3hwv0/print-1.png",
+      "print2": "https://i.ibb.co/8zdSn3W/print-2.png",
+      "print3": "https://i.ibb.co/bs0HY4n/print-3.png",
+      "print4": "https://i.ibb.co/fk65Jw9/print4.png",
+      "print5": "https://i.ibb.co/G7Tm0mD/print-5.png",
+      "print6": "https://i.ibb.co/xSvNxT6/print-6.png",
+      "print7": "https://i.ibb.co/MggZg8Q/print-7.png",
+      "print8": "https://i.ibb.co/WDjfkTL/print-8.png",
+      "print9": "https://i.ibb.co/QjPv3Hx1/print-9.png"
+    },
+    "styles": {
+      "table": {
+        "margin": [
+          0,
+          5,
+          0,
+          15
+        ],
+        "fontSize": 10,
+        "alignment": "center"
+      },
+      "tableOperation": {
+        "margin": [
+          0,
+          5,
+          0,
+          15
+        ],
+        "fontSize": 10,
+        "alignment": "center",
+        "color": "#7f7f7f"
+      },
+      "title": {
+        "fontSize": 15,
+        "bold": true
+      },
+      "header": {
+        "fontSize": 18,
+        "bold": true,
+        "alignment": "right",
+        "margin": [
+          0,
+          190,
+          0,
+          80
+        ]
+      },
+      "subheader": {
+        "fontSize": 12
+      },
+      "description": {
+        "fontSize": 9
+      },
+      "negrito": {
+        "bold": true
+      }
+    },
+    "operations": [
+      {
+        "0": {
+          "pageBreak": "before",
+          "text": "\n\nAbril - 2025",
+          "style": "title"
+        },
+        "1": {
+          "style": "tableOperation",
+          "table": {
+            "widths": [
+              200,
+              "*",
+              "*"
+            ],
+            "body": [
+              [
+                {
+                  "text": "Resultados",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Operações Comuns",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Day-Trade",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Mercado à Vista - Ações",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 14,73",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        "2": {
+          "style": "tableOperation",
+          "table": {
+            "widths": [
+              200,
+              "*",
+              "*"
+            ],
+            "body": [
+              [
+                {
+                  "text": "Resultados",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Operações Comuns",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Day-Trade",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "RESULTADO LÍQUIDO DO MÊS",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 14,73",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Resultado negativo até o mês anterior",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00",
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "BASE DE CÁLCULO DO IMPOSTO",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 14,73",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Prejuízo a compensar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00",
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "Alíquota do imposto",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "15%",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "20%",
+                  "style": {
+                    "color": "black"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "IMPOSTO DEVIDO",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 2,21",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        "3": {
+          "style": "tableOperation",
+          "table": {
+            "widths": [
+              "*",
+              "*"
+            ],
+            "body": [
+              [
+                {
+                  "text": {
+                    "text": "Consolidação do mês",
+                    "colSpan": 2
+                  },
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": {},
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Total do imposto devido",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 2,21",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "IR fonte de Day-Trade no Mês",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte de Day-Trade nos meses anteriores",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte de Day-Trade a compensar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte (Lei nº 11.033/2004) no mês",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte (Lei nº 11.033/2004) nos meses anteriores",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte (Lei nº 11.033/2004) meses a compensar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "Imposto a pagar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 2,21",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Imposto pago",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 2,21"
+              ]
+            ]
+          }
+        },
+        "4": {
+          "pageBreak": "before",
+          "text": "\n\nJunho - 2025",
+          "style": "title"
+        },
+        "5": {
+          "style": "tableOperation",
+          "table": {
+            "widths": [
+              200,
+              "*",
+              "*"
+            ],
+            "body": [
+              [
+                {
+                  "text": "Resultados",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Operações Comuns",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Day-Trade",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Mercado à Vista - Ações",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "-R$ 655,98",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        "6": {
+          "style": "tableOperation",
+          "table": {
+            "widths": [
+              200,
+              "*",
+              "*"
+            ],
+            "body": [
+              [
+                {
+                  "text": "Resultados",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Operações Comuns",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": "Day-Trade",
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "RESULTADO LÍQUIDO DO MÊS",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "-R$ 655,98",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Resultado negativo até o mês anterior",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00",
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "BASE DE CÁLCULO DO IMPOSTO",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Prejuízo a compensar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 655,98",
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "Alíquota do imposto",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "15%",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "20%",
+                  "style": {
+                    "color": "black"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "IMPOSTO DEVIDO",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        "7": {
+          "style": "tableOperation",
+          "table": {
+            "widths": [
+              "*",
+              "*"
+            ],
+            "body": [
+              [
+                {
+                  "text": {
+                    "text": "Consolidação do mês",
+                    "colSpan": 2
+                  },
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                },
+                {
+                  "text": {},
+                  "fillColor": "#300668",
+                  "color": "white",
+                  "style": {
+                    "alignment": "center"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Total do imposto devido",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "IR fonte de Day-Trade no Mês",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte de Day-Trade nos meses anteriores",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte de Day-Trade a compensar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte (Lei nº 11.033/2004) no mês",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte (Lei nº 11.033/2004) nos meses anteriores",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "IR fonte (Lei nº 11.033/2004) meses a compensar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ],
+              [
+                {
+                  "text": "Imposto a pagar",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                {
+                  "text": "R$ 0,00",
+                  "style": {
+                    "color": "blue",
+                    "bold": true
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "Imposto pago",
+                  "style": {
+                    "color": "black"
+                  }
+                },
+                "R$ 0,00"
+              ]
+            ]
+          }
+        },
+        "id": "OPERATIONS_COMUNS_DAYTRADE",
+        "image": "print6",
+        "width": 505
+      },
+      {
+        "id": "OPERATIONS_FII",
+        "style": "tableOperation",
+        "table": {
+          "widths": [
+            30,
+            "*",
+            "*",
+            "*",
+            "*",
+            "*",
+            "*"
+          ],
+          "body": [
+            [
+              {
+                "text": "Mês",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Resultado líquido do mês",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Resultado negativo até o mês anterior",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Base de cálculo do imposto",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Prejuízo a compensar",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Alíquota do imposto",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              },
+              {
+                "text": "Imposto a pagar",
+                "fillColor": "#300668",
+                "color": "white",
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            [
+              "Jan",
+              "R$ 0,00",
+              "R$ 225,34",
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Fev",
+              "R$ 0,00",
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Mar",
+              "R$ 0,00",
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Abr",
+              {
+                "text": "-R$ 245,29",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 225,34",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Mai",
+              {
+                "text": "-R$ 763,97",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 470,63",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 470,63",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Jun",
+              {
+                "text": "-R$ 65,58",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 1.234,61",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.234,61",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Jul",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Ago",
+              {
+                "text": "-R$ 98,22",
+                "style": {
+                  "color": "red",
+                  "bold": true
+                }
+              },
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.300,19",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Set",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Out",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Nov",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ],
+            [
+              "Dez",
+              "R$ 0,00",
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 1.398,41",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "20%",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              },
+              {
+                "text": "R$ 0,00",
+                "style": {
+                  "color": "#7f7f7f",
+                  "fillColor": "#d3d3d3"
+                }
+              }
+            ]
+          ]
+        }
+      }
+    ],
+    "amountTransactions": [
+      {
+        "id": "\n\nAbril - 2025",
+        "amountTransaction": 1582.46117
+      },
+      {
+        "id": "\n\nJunho - 2025",
+        "amountTransaction": 2932.0368
+      }
+    ],
+    "bens": [
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "00.000.000/0001-91",
+        {
+          "text": "(BBAS3) - 215 AÇÕES DE BANCO DO BRASIL S.A., CNPJ: 00.000.000/0001-91, CÓDIGO DE NEGOCIAÇÃO: BBAS3. PREÇO MÉDIO DE R$ 23,00 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 4.944,95 ",
+          "style": "description"
+        },
+        "R$ 1.893,23",
+        "R$ 4.944,95",
+        "BBAS3",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "28.127.603/0001-78",
+        {
+          "text": "(BEES3) - 100 AÇÕES DE BANCO BANESTES, CNPJ: 28.127.603/0001-78, CÓDIGO DE NEGOCIAÇÃO: BEES3. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 770,23",
+        "R$0,00",
+        "BEES3",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "17.155.730/0001-64",
+        {
+          "text": "(CMIG4) - 131 AÇÕES DE COMPANHIA ENERGÉTICA DE MINAS GERAIS - CEMIG, CNPJ: 17.155.730/0001-64, CÓDIGO DE NEGOCIAÇÃO: CMIG4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 1.302,99",
+        "R$0,00",
+        "CMIG4",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "17.281.106/0001-03",
+        {
+          "text": "(CSMG3) - 17 AÇÕES DE COMPANHIA DE SANEAMENTO DE MINAS GERAIS, CNPJ: 17.281.106/0001-03, CÓDIGO DE NEGOCIAÇÃO: CSMG3. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 313,42",
+        "R$0,00",
+        "CSMG3",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "22.543.331/0001-00",
+        {
+          "text": "(CXSE3) - 20 AÇÕES DE CAIXA SEGURIDADE PARTICIPAÇÕES S.A., CNPJ: 22.543.331/0001-00, CÓDIGO DE NEGOCIAÇÃO: CXSE3. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 223,46",
+        "R$0,00",
+        "CXSE3",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "33.611.500/0001-19",
+        {
+          "text": "(GGBR4) - 106 AÇÕES DE GERDAU S.A., CNPJ: 33.611.500/0001-19, CÓDIGO DE NEGOCIAÇÃO: GGBR4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.072,24",
+        "R$0,00",
+        "GGBR4",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "89.637.490/0001-45",
+        {
+          "text": "(KLBN4) - 165 AÇÕES DE KLABIN S.A., CNPJ: 89.637.490/0001-45, CÓDIGO DE NEGOCIAÇÃO: KLBN4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 620,20",
+        "R$0,00",
+        "KLBN4",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "33.000.167/0001-01",
+        {
+          "text": "(PETR4) - 30 AÇÕES DE PETRÓLEO BRASILEIRO S.A. - PETROBRAS, CNPJ: 33.000.167/0001-01, CÓDIGO DE NEGOCIAÇÃO: PETR4. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$0,00",
+        "R$0,00",
+        "PETR4",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "249 - Estados Unidos",
+        null,
+        {
+          "text": "(PLD) - 4.76575 AÇÕES DE PROLOGIS INC., CÓDIGO DE NEGOCIAÇÃO: PLD. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.757,38",
+        "R$0,00",
+        "PLD",
+        "REIT"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "92.791.243/0001-03",
+        {
+          "text": "(RANI3) - 405 AÇÕES DE IRANI PAPEL E EMBALAGEM S.A., CNPJ: 92.791.243/0001-03, CÓDIGO DE NEGOCIAÇÃO: RANI3. PREÇO MÉDIO DE R$ 8,63 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 3.495,85 ",
+          "style": "description"
+        },
+        "R$ 4.410,33",
+        "R$ 3.495,85",
+        "RANI3",
+        "Ação"
+      ],
+      [
+        "03",
+        "01",
+        "105 - Brasil",
+        "07.859.971/0001-30",
+        {
+          "text": "(TAEE11) - 65 AÇÕES DE TAESA, CNPJ: 07.859.971/0001-30, CÓDIGO DE NEGOCIAÇÃO: TAEE11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.255,05",
+        "R$0,00",
+        "TAEE11",
+        "Ação"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "74.014.747/0001-35",
+        {
+          "text": "APLICAÇÃO EM TESOURO PREFIXADO 2025 NO CNPJ: 74.014.747/0001-35 TOTALIZANDO 0,910000 UNIDADE, COM CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 709,95",
+        "R$0,00",
+        "TESOURO PREFIXADO 2025",
+        "Renda Fixa"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "74.014.747/0001-35",
+        {
+          "text": "APLICAÇÃO EM TESOURO PREFIXADO 2026 NO CNPJ: 74.014.747/0001-35 TOTALIZANDO 2,010000 UNIDADES, COM CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 1.541,72",
+        "R$0,00",
+        "TESOURO PREFIXADO 2026",
+        "Renda Fixa"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "74.014.747/0001-35",
+        {
+          "text": "APLICAÇÃO EM TESOURO PREFIXADO 2027 NO CNPJ: 74.014.747/0001-35 TOTALIZANDO 2,713000 UNIDADES, COM CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.087,88",
+        "R$0,00",
+        "TESOURO PREFIXADO 2027",
+        "Renda Fixa"
+      ],
+      [
+        "07",
+        "99",
+        "105 - Brasil",
+        "38.065.012/0001-77",
+        {
+          "text": "(CPTI11) - 24 COTAS DE CAPITANIA INFRA FIC FI INFRA RF CP, CNPJ: 38.065.012/0001-77, CÓDIGO DE NEGOCIAÇÃO: CPTI11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.366,90",
+        "R$0,00",
+        "CPTI11",
+        "FI-INFRA"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "59.281.253/0001-23",
+        {
+          "text": "(CPTS11) - 280 COTAS DE CAPITANIA SECURITIES II FUNDO INVESTIMENTO IMOBILIARIO FII, CNPJ: 59.281.253/0001-23, CÓDIGO DE NEGOCIAÇÃO: CPTS11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.243,08",
+        "R$0,00",
+        "CPTS11",
+        "FII"
+      ],
+      [
+        "07",
+        "02",
+        "105 - Brasil",
+        "13.486.793/0001-42",
+        {
+          "text": "(FGAA11) - 260 COTAS DE FG/AGRO FUNDO DE INVESTIMENTO NAS CADEIAS PRODUTIVAS AGROINDUSTRIAIS - FIAGRO-IMOBILIARIO, CNPJ: 13.486.793/0001-42, CÓDIGO DE NEGOCIAÇÃO: FGAA11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.459,46",
+        "R$0,00",
+        "FGAA11",
+        "Fiagro"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "62.232.889/0001-90",
+        {
+          "text": "(GARE11) - 210 COTAS DE GUARDIAN LOGISTICA FUNDO DE INVESTIMENTO IMOBILIARIO, CNPJ: 62.232.889/0001-90, CÓDIGO DE NEGOCIAÇÃO: GARE11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 1.863,07",
+        "R$0,00",
+        "GARE11",
+        "FII"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "61.809.182/0001-30",
+        {
+          "text": "(HGLG11) - 23 COTAS DE CSHG LOGISTICA - FUNDO DE INVESTIMENTO IMOBILIARIO, CNPJ: 61.809.182/0001-30, CÓDIGO DE NEGOCIAÇÃO: HGLG11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 3.585,06",
+        "R$0,00",
+        "HGLG11",
+        "FII"
+      ],
+      [
+        "07",
+        "09",
+        "249 - Estados Unidos",
+        null,
+        {
+          "text": "(JEPI) - 7.22171 AÇÕES DE JPMORGAN EQUITY PREMIUM INCOME ETF - JEPI, CÓDIGO DE NEGOCIAÇÃO: JEPI. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.043,00",
+        "R$0,00",
+        "JEPI",
+        "ETF-EXTERIOR"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "13.486.793/0001-42",
+        {
+          "text": "(KISU11) - 264 COTAS DE KILIMA FUNDO DE INVESTIMENTO EM COTAS DE FUNDOS IMOBILIARIOS SUNO 30, CNPJ: 13.486.793/0001-42, CÓDIGO DE NEGOCIAÇÃO: KISU11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.102,80",
+        "R$0,00",
+        "KISU11",
+        "FII"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "62.418.140/0001-31",
+        {
+          "text": "(KNCR11) - 2 COTAS DE KINEA RENDIMENTOS IMOBILIÁRIOS FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII, CNPJ: 62.418.140/0001-31, CÓDIGO DE NEGOCIAÇÃO: KNCR11. PREÇO MÉDIO DE R$ 104,68 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 209,36 ",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 209,36",
+        "KNCR11",
+        "FII"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "59.281.253/0001-23",
+        {
+          "text": "(MXRF11) - 551 COTAS DE MAXI RENDA FUNDO DE INVESTIMENTO IMOBILIARO - FII, CNPJ: 59.281.253/0001-23, CÓDIGO DE NEGOCIAÇÃO: MXRF11. PREÇO MÉDIO DE R$ 9,74 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 5.366,49 ",
+          "style": "description"
+        },
+        "R$ 2.631,60",
+        "R$ 5.366,49",
+        "MXRF11",
+        "FII"
+      ],
+      [
+        "07",
+        "02",
+        "105 - Brasil",
+        "45.246.410/0001-55",
+        {
+          "text": "(RZAG11) - 218 COTAS DE FUNDO DE INVESTIMENTO NAS CADEIAS PRODUTIVAS AGROINDUSTRIAIS RIZA AGRO - FIAGRO - IMOBILIARIO, CNPJ: 45.246.410/0001-55, CÓDIGO DE NEGOCIAÇÃO: RZAG11. PREÇO MÉDIO DE R$ 9,05 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 1.972,30 ",
+          "style": "description"
+        },
+        "R$ 2.162,34",
+        "R$ 1.972,30",
+        "RZAG11",
+        "Fiagro"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "45.246.410/0001-55",
+        {
+          "text": "(RZTR11) - 20 COTAS DE FUNDO DE INVESTIMENTO IMOBILIARIO RIZA TERRAX, CNPJ: 45.246.410/0001-55, CÓDIGO DE NEGOCIAÇÃO: RZTR11. PREÇO MÉDIO DE R$ 88,35 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 1.767,04 ",
+          "style": "description"
+        },
+        "R$ 2.559,45",
+        "R$ 1.767,04",
+        "RZTR11",
+        "FII"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "62.318.407/0001-19",
+        {
+          "text": "(SARE11) - 500 COTAS DE SANTANDER RENDA DE ALUGUEIS FUNDO INVESTIMENTO IMOBILIARIOS, CNPJ: 62.318.407/0001-19, CÓDIGO DE NEGOCIAÇÃO: SARE11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.634,17",
+        "R$0,00",
+        "SARE11",
+        "FII"
+      ],
+      [
+        "07",
+        "09",
+        "249 - Estados Unidos",
+        null,
+        {
+          "text": "(SCHD) - 6.70470353 AÇÕES DE SCHWAB US DIVIDEND EQUITY, CÓDIGO DE NEGOCIAÇÃO: SCHD. PREÇO MÉDIO DE $27.35 E CUSTO TOTAL DE AQUISIÇÃO DE $183.37 - (CÂMBIO DE R$ 5,63) ",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 1.032,18",
+        "SCHD",
+        "ETF-EXTERIOR"
+      ],
+      [
+        "07",
+        "03",
+        "105 - Brasil",
+        "62.232.889/0001-90",
+        {
+          "text": "(VGHF11) - 250 COTAS DE VALORA HEDGE FUND FUNDO DE INVESTIMENTO IMOBILIARIO - FII, CNPJ: 62.232.889/0001-90, CÓDIGO DE NEGOCIAÇÃO: VGHF11. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 2.278,06",
+        "R$0,00",
+        "VGHF11",
+        "FII"
+      ],
+      [
+        "08",
+        "99",
+        "105 - Brasil",
+        null,
+        {
+          "text": "(BTC) - 0.00040050999999999997 UNIDADE DE BITCOIN, CÓDIGO DE NEGOCIAÇÃO: BTC. PREÇO MÉDIO DE R$ 499.334,29 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 199,99 ",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 199,99",
+        "CRYPTO.BTC",
+        "Criptomoeda"
+      ],
+      [
+        "08",
+        "99",
+        "105 - Brasil",
+        null,
+        {
+          "text": "(DOGE) - 336.99142062 UNIDADES DE DOGE COIN, CÓDIGO DE NEGOCIAÇÃO: DOGE. PREÇO MÉDIO DE R$ 1,23 E CUSTO TOTAL DE AQUISIÇÃO DE R$ 414,37 ",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 414,37",
+        "CRYPTO.DOGE",
+        "Criptomoeda"
+      ],
+      [
+        "08",
+        "99",
+        "105 - Brasil",
+        null,
+        {
+          "text": "(ETH) - 0.02730016 UNIDADE DE ETHEREUM, CÓDIGO DE NEGOCIAÇÃO: ETH. CUSTO TOTAL DE AQUISIÇÃO DE R$0,00 (POSIÇÃO ENCERRADA)",
+          "style": "description"
+        },
+        "R$ 451,27",
+        "R$0,00",
+        "CRYPTO.ETH",
+        "Criptomoeda"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251106-20261106-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 101,39",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 101,39",
+        "rdb-turbo---nubank-20251106-20261106-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251114-20261114-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 50,51",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 50,51",
+        "rdb-turbo---nubank-20251114-20261114-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251118-20261218-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 155,48",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 155,48",
+        "rdb-turbo---nubank-20251118-20261218-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251127-20261227-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 503,00",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 503,00",
+        "rdb-turbo---nubank-20251127-20261227-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251129-20261229-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 251,20",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 251,20",
+        "rdb-turbo---nubank-20251129-20261229-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251203-20261203-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 301,08",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 301,08",
+        "rdb-turbo---nubank-20251203-20261203-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251204-20261204-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 250,75",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 250,75",
+        "rdb-turbo---nubank-20251204-20261204-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ],
+      [
+        "04",
+        "02",
+        "105 - Brasil",
+        "18.236.120/0001-58",
+        {
+          "text": "(rdb-turbo---nubank-20251205-20261205-pos-fixado-115-cdi) APLICAÇÃO EM RDB-TURBO - NUBANK CNPJ: 18.236.120/0001-58 COM SALDO DE R$ 50,12",
+          "style": "description"
+        },
+        "R$ 0,00",
+        "R$ 50,12",
+        "rdb-turbo---nubank-20251205-20261205-pos-fixado-115-cdi",
+        "Renda Fixa - Outros"
+      ]
+    ]
+  }
+}

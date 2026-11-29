@@ -13,6 +13,7 @@ import {
 import {
   TYPE_OPERATIONS_SELL,
   LIMIT_SWING_TRADE,
+  LIMIT_SWING_TRADE_CRIPTO,
   MONTHS_LABEL
 } from './vars.js'
 import { CLASS } from '../index.js'
@@ -185,7 +186,7 @@ function composeTableOperationsCriptos (operations) {
         switch (operationName) {
           case TYPE_OPERATIONS_SELL.VENDA_DE_CRIPTOMOEDA:
             // comuns, acima de 35k para acoes ou prejuizo
-            if (op.amountTransaction > LIMIT_SWING_TRADE) {
+            if (op.amountTransaction > LIMIT_SWING_TRADE_CRIPTO) {
               ops.dayTradeList.push(op)
             } else {
               ops.commonList.push(op)
@@ -726,85 +727,6 @@ function composeAmountOperations (operation, op) {
 }
 
 /**
- * Monta vendas swing trade unit
- * @param {*} yearAnalysis
- * @param {*} indexMonth
- * @param {*} op
- * @param {*} SUM_SWING_TRADE_UNIT
- * @returns
- */
-function mountSalesSwingTradeUnit (
-  yearAnalysis,
-  indexMonth,
-  op,
-  SUM_SWING_TRADE_UNIT
-) {
-  if (
-    op.operation !== TYPE_OPERATIONS_SELL.SWING_TRADE ||
-    !isUnit(op.ticker, op.classe, CLASS.ACAO)
-  ) {
-    return null
-  }
-
-  if (!hasOwn(SUM_SWING_TRADE_UNIT, yearAnalysis)) {
-    // nao tem o ano
-    SUM_SWING_TRADE_UNIT[yearAnalysis] = {
-      [indexMonth]: {
-        [op.ticker]: {
-          transactions: [op.transaction],
-          values: [op.value],
-          name: op.name,
-          ticker: op.ticker,
-          type: op.type,
-          classe: op.classe,
-          document_number_admin: op.document_number_admin,
-          document_number_principal: op.document_number_principal
-        }
-      }
-    }
-    composeAmountOperations(
-      SUM_SWING_TRADE_UNIT[yearAnalysis][indexMonth][op.ticker],
-      op
-    )
-  } else {
-    if (hasOwn(SUM_SWING_TRADE_UNIT[yearAnalysis], op.ticker)) {
-      // se tem o ticker
-      SUM_SWING_TRADE_UNIT[yearAnalysis][indexMonth][
-        op.ticker
-      ].transactions.push(op.transaction)
-      SUM_SWING_TRADE_UNIT[yearAnalysis][indexMonth][op.ticker].values.push(
-        op.value
-      )
-      composeAmountOperations(
-        SUM_SWING_TRADE_UNIT[yearAnalysis][indexMonth][op.ticker],
-        op
-      )
-    } else {
-      // não tem o ticker
-      SUM_SWING_TRADE_UNIT[yearAnalysis] = {
-        ...SUM_SWING_TRADE_UNIT[yearAnalysis],
-        [indexMonth]: {
-          [op.ticker]: {
-            transactions: [op.transaction],
-            values: [op.value],
-            name: op.name,
-            ticker: op.ticker,
-            type: op.type,
-            classe: op.classe,
-            document_number_admin: op.document_number_admin,
-            document_number_principal: op.document_number_principal
-          }
-        }
-      }
-      composeAmountOperations(
-        SUM_SWING_TRADE_UNIT[yearAnalysis][indexMonth][op.ticker],
-        op
-      )
-    }
-  }
-}
-
-/**
  * Monta vendas de fi infra
  * @param {*} yearAnalysis
  * @param {*} indexMonth
@@ -1022,38 +944,6 @@ function composeSwingTradeFree (operations, SUM_SWING_TRADE_FREE) {
         }
       })
     )
-  })
-}
-
-/**
- * Compoe as operações de swing trade units (tributaveis)
- * @param {*} operations
- * @param {*} SUM_SWING_TRADE_FREE
- * @param {*} SUM_SWING_TRADE_UNIT Ações units
- */
-function composeSwingTradeUnit (
-  operations,
-  SUM_SWING_TRADE_FREE,
-  SUM_SWING_TRADE_UNIT = {}
-) {
-  map(operations, (year, indexYear) => {
-    let sumSwingTradeFree = 0
-    map(year, (month, indexMonth) => {
-      if (
-        indexYear in SUM_SWING_TRADE_UNIT &&
-        indexMonth in SUM_SWING_TRADE_UNIT[indexYear]
-      ) {
-        console.log('calcular units imposto')
-        map(SUM_SWING_TRADE_UNIT[indexYear][indexMonth], (opUnit) => {
-          sumSwingTradeFree += opUnit.amountValues
-          SUM_SWING_TRADE_FREE = {
-            ...SUM_SWING_TRADE_FREE,
-            [indexYear]:
-              (SUM_SWING_TRADE_FREE?.[indexYear] || 0) + sumSwingTradeFree
-          }
-        })
-      }
-    })
   })
 }
 
@@ -1541,7 +1431,6 @@ export {
   composeOperationsFII,
   composeTableOperationsFII,
   sanitizaTableBensCDB,
-  composeSwingTradeUnit,
   unionSwingTradeUnit,
   sanitizeDescriptionBens,
   getCodesCDB

@@ -3,6 +3,7 @@
  */
 
 import lodash from 'lodash'
+import { convertCurrencyReal } from '../functions/index.js'
 const { map } = lodash
 
 // helper to avoid direct hasOwnProperty on target objects (fixes no-prototype-builtins)
@@ -118,24 +119,43 @@ function taxCal (value, percent) {
   return convertCurrencyReal(0)
 }
 /**
- * Converte valor para real R$
- * @param {*} value
- * @returns
+ * Adiciona/acumula um valor num nó (chave), criando a chave quando ausente.
+ * @param {Object} node
+ * @param {string} property
+ * @param {number} value
+ * @returns {Object}
  */
-function convertCurrencyReal (value) {
-  try {
-    return value.toLocaleString('pt-br', {
-      minimumFractionDigits: 2,
-      style: 'currency',
-      currency: 'BRL'
-    })
-  } catch (error) {
-    return 'R$ 0,00'
+function composeNode (node, property, value) {
+  if (property in node) {
+    node[property] += value
+  } else {
+    node = { ...node, [property]: value }
   }
+  return node
 }
 
 function convertCurrencyRealWithoutCoin (value) {
   return value.toLocaleString('pt-br', { minimumFractionDigits: 2 })
+}
+
+/**
+ * Indexa uma lista de ativos (dataBase) num Map por `symbol`, mantendo a
+ * primeira ocorrência (equivalente ao `[0]` do `.filter` anterior). Substitui
+ * os `dataBase.filter((d) => d.symbol === ticker)` em loops aninhados (O(n²))
+ * por acesso O(1).
+ * @param {Array<Object>} dataBase
+ * @returns {Map<string, Object>}
+ */
+function indexDataBase (dataBase) {
+  const map = new Map()
+  if (Array.isArray(dataBase)) {
+    dataBase.forEach((item) => {
+      if (item && item.symbol !== undefined && !map.has(item.symbol)) {
+        map.set(item.symbol, item)
+      }
+    })
+  }
+  return map
 }
 
 /**
@@ -229,6 +249,8 @@ function isUnit (ticker, classe, classeCompare = 'Ação') {
 
 export {
   convertCurrencyReal,
+  composeNode,
+  indexDataBase,
   getCodes,
   sumAccumulator,
   getLastOrFirstPositionYear,
