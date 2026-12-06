@@ -5,7 +5,8 @@ const JOBS = {
   WALLET_PROCESS: 'WalletProcess',
   RESET_WALLET_PROCESS: 'ResetWalletProcess',
   WALLET_RESTORE: 'WalletRestore',
-  PROCESS_DIVIDEND_NOTIFICATION: 'ProcessDividendNotification'
+  PROCESS_DIVIDEND_NOTIFICATION: 'ProcessDividendNotification',
+  PROCESS_TOP_PURCHASES: 'ProcessTopPurchases'
 }
 
 const RENAME_TICKER_GOOGLE_SHEET = {
@@ -55,7 +56,8 @@ const COLLECTION_NAME = {
   MYDASHBOARD: 'mydashboard',
   TRANSACTIONS_FIXED: 'transactions_fixed',
   BALANCER: 'balancer',
-  WALLETS: 'wallets'
+  WALLETS: 'wallets',
+  RANKINGS: 'rankings'
 }
 
 const CLASS = {
@@ -158,6 +160,22 @@ const MOVIMENTATIONS_SUBSCRIBERS = [
 
 const CLASS_EXTERNAL_LIST = [CLASS.ETF_EUA, CLASS.REIT, CLASS.STOCK]
 
+/**
+ * Classes elegíveis para o ranking de compras: renda variável + exterior.
+ * Exclui renda fixa (Tesouro Direto), renda fixa "outros" e criptomoedas.
+ */
+const CLASS_RENDA_VARIAVEL_E_EXTERIOR = [
+  CLASS.ACAO,
+  CLASS.FII,
+  CLASS.FIAGRO,
+  CLASS.FI_INFRA,
+  CLASS.BDR,
+  CLASS.ETF,
+  CLASS.STOCK,
+  CLASS.REIT,
+  CLASS.ETF_EUA
+]
+
 const CLASS_ACOES = [CLASS.ACAO, CLASS.ETF]
 
 const CLASS_FIXED_LIST = [CLASS.RENDA_FIXA, CLASS.RENDA_FIXA_OUTROS]
@@ -187,6 +205,7 @@ export {
   MOVIMENTATIONS_OPERATIONS_KEYS,
   MOVIMENTATIONS_SUBSCRIBERS,
   CLASS_EXTERNAL_LIST,
+  CLASS_RENDA_VARIAVEL_E_EXTERIOR,
   CLASS_ACOES,
   CLASS_FIXED_LIST,
   SUBSCRIBERS_IDS,
